@@ -1,0 +1,147 @@
+/* ============================================================================
+   LA PELÍCULA · «La noche en Brasa Azul» (js/modulos/cine.js)
+   - .cine            → versión fija: seis bloques que se leen de arriba abajo
+                        (sin JavaScript, con «reducir movimiento» o con ?cine=fijo)
+   - .cine--peli      → la película: fondo fijo (sticky) con el vídeo de cada escena, que se reproduce solo,
+                        y los textos subiendo con el scroll normal (una escena por pantalla)
+   ============================================================================ */
+.cine { position: relative; background: var(--cobalto); color: var(--cal); }
+
+/* ---------- Textos de cada escena (comunes a las dos versiones) ---------- */
+.cine-num { display: flex; align-items: center; gap: 14px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--terracota-c); }
+.cine-rom { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 9px; background: var(--patron-brasa) center / cover; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6); letter-spacing: 0; }
+.cine-rom b { padding: 0 5px; border-radius: 4px; background: var(--cal); color: var(--cobalto); font-family: var(--f-tit); font-size: 15px; font-weight: 600; line-height: 1.45; }
+.cine-tit { margin-top: 18px; font-family: var(--f-tit); font-weight: 400; font-size: clamp(40px, 5vw, 88px); line-height: .98; letter-spacing: -.015em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; text-wrap: balance; }
+.cine-tit em { font-style: italic; color: var(--terracota-c); }
+.cine-cuerpo { margin-top: 18px; max-width: 44ch; font-size: 17px; line-height: 1.55; color: rgba(251, 248, 242, .84); }
+.cine-datos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.cine-datos:empty { display: none; }
+.cine-datos li { display: inline-flex; align-items: center; gap: 9px; min-height: 34px; padding: 6px 14px; border-radius: 999px; background: rgba(251, 248, 242, .1); box-shadow: inset 0 0 0 1px rgba(251, 248, 242, .2); font-size: 13px; font-weight: 600; line-height: 1.3; }
+.dato-estado i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #62C98C; animation: latido 2.4s infinite; }
+.dato-estado.cerrado i { background: var(--terracota-c); animation: none; }
+.dato-sol b { color: var(--terracota-c); font-weight: 700; }
+.cine-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* ---------- Versión fija ---------- */
+.cine::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 70vh; background: var(--patron-noche) center top / 96px; opacity: .26; -webkit-mask: linear-gradient(180deg, #000, transparent); mask: linear-gradient(180deg, #000, transparent); pointer-events: none; }
+.cine-cab { position: relative; display: grid; justify-items: center; gap: 20px; padding: 18vh var(--g) 10vh; text-align: center; }
+.cine .kicker { color: var(--terracota-c); }
+.cine-cab .h1 em { color: var(--terracota-c); }
+.cine-cab > p:last-child { max-width: 40ch; font-family: var(--f-tit); font-size: var(--t-s); line-height: 1.4; color: rgba(251, 248, 242, .76); font-variation-settings: "opsz" 24; }
+.cine-lista { position: relative; display: grid; gap: 14vh; padding: 0 var(--g) 18vh; list-style: none; }
+.cine-lista[hidden] { display: none; }
+.cine-escena { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 6vw; align-items: center; scroll-margin-top: 90px; }
+.cine-escena:nth-child(even) .cine-foto { order: 2; }
+.cine-foto { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; border-radius: 999px 999px var(--r-l) var(--r-l); background: #0b1c33; box-shadow: 0 0 0 1px rgba(251, 248, 242, .1), 0 50px 90px -50px rgba(0, 0, 0, .8); }
+.cine-foto picture, .cine-foto img { width: 100%; height: 100%; }
+.cine-foto img { object-fit: cover; }
+
+/* ---------- La película ---------- */
+.cine--peli::before { display: none; }
+/* El fondo se queda fijo mientras pasan las seis escenas; el recorrido (los textos) va por encima con el scroll normal */
+.cine-escenario { position: sticky; top: 0; z-index: 1; height: var(--vh); overflow: hidden; background: var(--cobalto); isolation: isolate; }
+.cine-flujo { position: relative; z-index: 2; margin-top: calc(-1 * var(--vh)); }
+.cine-tramo { position: relative; display: flex; align-items: flex-end; min-height: var(--vh); padding: 0 calc(var(--g) + 64px) clamp(56px, 12vh, 132px) var(--g); scroll-margin-top: 0; }
+.cine-tramo.derecha { justify-content: flex-end; }
+.cine-tramo--titulo { display: grid; place-content: center; align-items: center; padding: 0 var(--g); }
+
+/* Fondo del título (antes de la primera escena) */
+.cine-fondo-titulo { position: absolute; inset: 0; z-index: 4; background: var(--cobalto); opacity: 0; visibility: hidden; transition: opacity .8s var(--e-sal), visibility 0s .8s; }
+.cine-fondo-titulo.on { opacity: 1; visibility: visible; transition: opacity .8s var(--e-sal), visibility 0s; }
+.cine-fondo-titulo::before { content: ""; position: absolute; inset: 0; background: var(--patron-noche) center / 96px; opacity: .3; -webkit-mask: radial-gradient(70% 62% at 50% 50%, transparent 28%, #000 100%); mask: radial-gradient(70% 62% at 50% 50%, transparent 28%, #000 100%); }
+.cine--peli .cine-cab { padding: 0; }
+
+/* Capas: el póster (o la foto) y encima su vídeo, que aparece cuando de verdad se está reproduciendo */
+.cine-capas, .cine-capa { position: absolute; inset: 0; }
+.cine-capa { opacity: 0; visibility: hidden; transition: opacity .8s var(--e-sal), visibility 0s .8s; }
+.cine-capa.on { opacity: 1; visibility: visible; transition: opacity .8s var(--e-sal), visibility 0s; }
+.al-corte .cine-capa, .al-corte .cine-fondo-titulo { transition: none !important; }   /* bajo los azulejos, el cambio es seco */
+.cine-capa img, .cine-capa video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--foco, 50% 50%); }
+.cine-capa img { transform-origin: 50% 46%; transform: scale(1.04); }
+.cine-capa video { opacity: 0; transition: opacity .5s linear; }
+.cine-capa.con-video video { opacity: 1; }
+/* Sin vídeo (ahorro de datos, error o el navegador no deja reproducir solo): la foto con un movimiento suave */
+.cine-capa.on.foto img, .cine-capa.on.quieta img { animation: cine-suave 18s ease-in-out infinite alternate; will-change: transform; }
+@keyframes cine-suave { from { transform: scale(1.04); } to { transform: scale(1.13) translate3d(-1.4%, -1%, 0); } }
+
+/* Velo para que el texto se lea sobre cualquier fotograma */
+.cine-velo { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 17, 33, .86) 0%, rgba(6, 17, 33, .58) 30%, rgba(6, 17, 33, .06) 64%, rgba(6, 17, 33, 0) 100%),
+    linear-gradient(0deg, rgba(6, 17, 33, .7) 0%, rgba(6, 17, 33, 0) 42%),
+    linear-gradient(180deg, rgba(6, 17, 33, .62) 0%, rgba(6, 17, 33, 0) 22%); }
+.velo-der .cine-velo { background: linear-gradient(270deg, rgba(6, 17, 33, .86) 0%, rgba(6, 17, 33, .58) 30%, rgba(6, 17, 33, .06) 64%, rgba(6, 17, 33, 0) 100%), linear-gradient(0deg, rgba(6, 17, 33, .7) 0%, rgba(6, 17, 33, 0) 42%), linear-gradient(180deg, rgba(6, 17, 33, .62) 0%, rgba(6, 17, 33, 0) 22%); }
+/* Grano de película (solo en ordenador) */
+.cine-grano { position: absolute; inset: 0; z-index: 3; overflow: hidden; opacity: .075; pointer-events: none; }
+.cine-grano::before { content: ""; position: absolute; inset: -60%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 180px; animation: grano .8s steps(4) infinite; }
+@keyframes grano { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-4%, 3%, 0); } 50% { transform: translate3d(3%, -5%, 0); } 75% { transform: translate3d(-6%, -2%, 0); } 100% { transform: translate3d(5%, 4%, 0); } }
+
+/* Textos de cada escena: suben con el scroll; al llegar aparecen por partes (y se quedan) */
+.cine--peli .cine-texto { width: min(620px, 48vw); text-shadow: 0 2px 22px rgba(6, 17, 33, .45); }
+.cine--peli .cine-texto > * { opacity: 0; transform: translate3d(0, 26px, 0); transition: opacity .8s var(--e-sal), transform 1s var(--e-sal); }
+.cine--peli .cine-texto.vista > * { opacity: 1; transform: none; }
+.cine--peli .cine-texto.vista > :nth-child(2) { transition-delay: .08s; }
+.cine--peli .cine-texto.vista > :nth-child(3) { transition-delay: .16s; }
+.cine--peli .cine-texto.vista > :nth-child(4) { transition-delay: .24s; }
+.cine--peli .cine-texto.vista > :nth-child(5) { transition-delay: .32s; }
+.cine--peli .cine-tit em { display: inline-block; clip-path: inset(-.2em 100% -.2em 0); transition: clip-path 1.1s var(--e-sal) .25s; }
+.cine--peli .cine-texto.vista .cine-tit em { clip-path: inset(-.2em 0 -.2em 0); }
+
+/* Azulejos que giran y se ensamblan entre escena y escena (por tiempo: no dependen de cuánto bajes) */
+.cine-azulejos { position: absolute; inset: 0; z-index: 7; display: grid; align-content: start; justify-content: start; perspective: 1200px; pointer-events: none; visibility: hidden; }
+.cine-azulejos.on { visibility: visible; }
+.cine-azulejos.lleno { background: var(--az-fondo, var(--cal)); }
+.cine-azulejos i { display: block; background: var(--az, var(--patron-brasa)) center / cover; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: inset 0 0 0 .5px rgba(14, 35, 64, .14);
+  opacity: 0; transform: rotateY(90deg) scale(.55); transition: none; }
+.cine-azulejos.tapa i { opacity: 1; transform: none; transition: transform .28s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms), opacity .12s linear var(--d, 0ms); }
+.cine-azulejos.destapa i { opacity: 0; transform: rotateY(-90deg) scale(.55); transition: transform .3s cubic-bezier(.5, 0, .8, .4) var(--d, 0ms), opacity .14s linear calc(var(--d, 0ms) + 160ms); }
+
+/* Índice lateral de las seis escenas */
+.cine-ruta { position: absolute; right: clamp(10px, 2vw, 30px); top: 50%; z-index: 8; transform: translateY(-50%); }
+.cine-ruta ol { position: relative; display: grid; justify-items: end; gap: 12px; list-style: none; }
+.cine-ruta-linea { position: absolute; right: 19px; top: 14px; bottom: 14px; width: 2px; overflow: hidden; border-radius: 2px; background: rgba(251, 248, 242, .2); }
+.cine-ruta-linea i { position: absolute; inset: 0; background: var(--terracota-c); transform: scaleY(0); transform-origin: 50% 0; }
+.cine-ruta button { position: relative; display: block; padding: 4px; border: 0; border-radius: 12px; background: none; color: var(--cal); }
+.cine-ruta button i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: rgba(8, 22, 41, .6); box-shadow: inset 0 0 0 1.3px rgba(251, 248, 242, .55); font-family: var(--f-tit); font-size: 12px; font-style: normal; transition: background-color .35s, color .35s, box-shadow .35s, transform .45s var(--e-sal); }
+.cine-ruta button span { position: absolute; right: calc(100% + 6px); top: 50%; padding: 5px 11px; border-radius: 999px; background: rgba(8, 22, 41, .66); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; opacity: 0; transform: translate(8px, -50%); transition: opacity .3s, transform .4s var(--e-sal); pointer-events: none; }
+.cine-ruta button:hover span, .cine-ruta button:focus-visible span, .cine-ruta button.activa span { opacity: 1; transform: translate(0, -50%); }
+.cine-ruta button:hover i { box-shadow: inset 0 0 0 1.3px var(--cal); }
+.cine-ruta button.activa i { background: var(--cal); color: var(--cobalto); box-shadow: 0 0 0 4px rgba(242, 180, 143, .38); transform: scale(1.08); }
+
+/* Pista para bajar (en el título) y aviso del modo sin vídeo */
+.cine-pista { position: absolute; left: 50%; bottom: 28px; display: flex; align-items: center; gap: 14px; transform: translateX(-50%); font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(251, 248, 242, .8); white-space: nowrap; pointer-events: none; }
+.cine-pista i { position: relative; width: 1px; height: 38px; overflow: hidden; background: rgba(251, 248, 242, .25); }
+.cine-pista i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--terracota-c); animation: gota 2.2s cubic-bezier(.6, 0, .3, 1) infinite; }
+.cine-modo { position: absolute; left: var(--g); top: 92px; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; max-width: calc(100% - 2 * var(--g) - 70px); padding: 8px 8px 8px 16px; border-radius: 999px; background: rgba(8, 22, 41, .74); box-shadow: inset 0 0 0 1px rgba(251, 248, 242, .18); font-size: 13px; font-weight: 600; }
+.cine-modo[hidden] { display: none; }
+
+/* La barra de arriba, dentro de la película: sin fondo y sin el índice (lo lleva el lateral) */
+.nav .indice { transition: opacity .4s, visibility .4s; }
+html.en-cine .nav .indice { opacity: 0; visibility: hidden; }
+html.en-cine .nav.compacta { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 860px) {
+  html.cta-cine .barra-movil.on { transform: translateY(130%); }
+  .cine-tit { font-size: clamp(36px, 10.2vw, 52px); }
+  .cine-cuerpo { font-size: 15.5px; }
+  .cine-escena { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cine-escena:nth-child(even) .cine-foto { order: 0; }
+  .cine-lista { gap: 11vh; }
+  .cine-tramo, .cine-tramo.derecha { justify-content: flex-start; padding: 0 48px calc(96px + env(safe-area-inset-bottom)) 20px; }
+  .cine-tramo--titulo { padding: 0 20px; }
+  .cine--peli .cine-texto { width: auto; }
+  .cine--peli .cine-cuerpo { max-width: none; }
+  /* En el móvil el texto cruza toda la pantalla al subir: un velo más parejo para que siempre se lea */
+  .cine-velo, .velo-der .cine-velo { background: linear-gradient(0deg, rgba(6, 17, 33, .92) 0%, rgba(6, 17, 33, .66) 36%, rgba(6, 17, 33, .2) 62%, rgba(6, 17, 33, .12) 80%, rgba(6, 17, 33, .55) 100%); }
+  .cine-grano { display: none; }
+  .cine-ruta { right: 4px; top: 44%; }
+  .cine-ruta ol { gap: 6px; }
+  .cine-ruta button { padding: 6px; }
+  .cine-ruta button i { width: 24px; height: 24px; border-radius: 6px; font-size: 10px; }
+  .cine-ruta button span { display: none; }
+  .cine-ruta-linea { right: 17px; }
+  .cine-pista { bottom: calc(96px + env(safe-area-inset-bottom)); width: calc(100% - 48px); justify-content: center; text-align: center; white-space: normal; line-height: 1.6; }
+  .cine-pista i { display: none; }
+  .cine-modo { top: 76px; left: 16px; max-width: calc(100% - 64px); border-radius: 18px; }
+}
+@media (max-height: 620px) and (min-width: 861px) { .cine--peli .cine-cuerpo { display: none; } }

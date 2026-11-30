@@ -1,0 +1,74 @@
+/* ============================================================================
+   SUITE · galería «La campaña», cinta, títulos que entran palabra a palabra, cursor y botones imán
+   ============================================================================ */
+
+/* ---------- TÍTULOS PALABRA A PALABRA (js/modulos/partir.js) ----------
+   Cada palabra sube desde detrás de una máscara. Sin JavaScript, el título se ve entero desde el principio. */
+.pl { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .1em .16em 0; margin: -.08em -.1em -.16em 0; }
+.pl > span { display: inline-block; transform: translate3d(0, 112%, 0) rotate(4deg); transform-origin: 0 100%; transition: transform 1.3s var(--e-sal); transition-delay: calc(var(--i, 0) * 70ms + var(--pd, 0s)); }
+.visto .pl > span { transform: none; }
+
+/* ---------- GALERÍA «LA CAMPAÑA» ----------
+   Composición asimétrica (12 columnas) con fotos de distintas proporciones. Cada foto se revela con una máscara
+   que sube, con zoom suave, y se desplaza un poco más despacio que la página (parallax, galeria.js → --par). */
+.galeria { position: relative; z-index: 2; padding: clamp(110px, 12vw, 180px) var(--g) 0; background: var(--empolvado); color: var(--burdeos); overflow: hidden; }
+.galeria::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--dorado), transparent); opacity: .7; }
+.gal-cab { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; gap: 24px 60px; max-width: 1280px; margin: 0 auto; }
+.gal-cab .kicker { grid-column: 1 / -1; color: var(--burdeos); }
+.gal-tit { font-size: clamp(60px, 9.5vw, 156px); line-height: .9; }
+.gal-tit em { color: var(--rosa-tinta); }
+.gal-txt { max-width: 34ch; font-size: 19px; font-weight: 300; padding-bottom: 14px; }
+.gal-rejilla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: clamp(40px, 5vw, 80px) clamp(18px, 2.6vw, 40px); max-width: 1280px; margin: clamp(60px, 8vw, 110px) auto 0; }
+.gal { position: relative; margin: 0; }
+.gal-marco { position: relative; overflow: hidden; border-radius: var(--r-m); background: rgba(118, 33, 63, .08); }
+.gal-par { position: absolute; left: 0; right: 0; top: -9%; bottom: -9%; transform: translate3d(0, var(--par, 0px), 0); }
+.gal-par img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--e-sal); }
+.gal figcaption { display: flex; align-items: baseline; gap: 14px; margin-top: 14px; font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; }
+.gal figcaption b { font: 400 17px var(--f-tit); letter-spacing: .02em; color: var(--burdeos); }
+/* Revelado con máscara al entrar (solo con JavaScript; sin él se ve todo) */
+.js .gal .gal-marco { clip-path: inset(100% 0 0 0 round var(--r-m)); transition: clip-path 1.7s var(--e-seda); }
+.js .gal .gal-par img { transform: scale(1.28); }
+.js .gal.visto .gal-marco { clip-path: inset(0 0 0 0 round var(--r-m)); }
+.js .gal.visto .gal-par img { transform: scale(1.03); }
+.js .gal.visto:hover .gal-par img { transform: scale(1.09); }
+.gal-alta .gal-marco { border-radius: 999px 999px var(--r-m) var(--r-m); }
+.js .gal-alta .gal-marco { clip-path: inset(100% 0 0 0 round 999px 999px var(--r-m) var(--r-m)); }
+.js .gal-alta.visto .gal-marco { clip-path: inset(0 0 0 0 round 50% 50% var(--r-m) var(--r-m) / 40% 40% var(--r-m) var(--r-m)); }
+/* Posiciones: ancha arriba; la modelo en arco a la izquierda; el resto escalonado */
+.gal:nth-child(1) { grid-column: 1 / -1; } .gal:nth-child(1) .gal-marco { aspect-ratio: 2.4 / 1; }
+.gal:nth-child(2) { grid-column: 1 / 6; grid-row: span 2; } .gal:nth-child(2) .gal-marco { aspect-ratio: 740 / 941; }
+.gal:nth-child(3) { grid-column: 7 / 13; margin-top: clamp(20px, 6vw, 90px); } .gal:nth-child(3) .gal-marco { aspect-ratio: 1400 / 788; }
+.gal:nth-child(4) { grid-column: 8 / 12; } .gal:nth-child(4) .gal-marco { aspect-ratio: 407 / 457; }
+.gal:nth-child(5) { grid-column: 2 / 5; margin-top: clamp(-280px, -15vw, -40px); }   /* sube al hueco que deja la modelo */ .gal:nth-child(5) .gal-marco { aspect-ratio: 332 / 400; border-radius: 50%; }
+.js .gal:nth-child(5) .gal-marco { clip-path: inset(100% 0 0 0 round 50%); } .js .gal:nth-child(5).visto .gal-marco { clip-path: inset(0 0 0 0 round 50%); }
+.gal:nth-child(6) { grid-column: 6 / 13; margin-top: clamp(20px, 4vw, 60px); } .gal:nth-child(6) .gal-marco { aspect-ratio: 1400 / 788; }
+@media (max-width: 760px) {
+  .gal-cab { grid-template-columns: 1fr; }
+  .gal-rejilla { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 26px 14px; }
+  .gal:nth-child(1) { grid-column: 1 / -1; } .gal:nth-child(1) .gal-marco { aspect-ratio: 1.7 / 1; }
+  .gal:nth-child(2) { grid-column: 1 / 6; grid-row: auto; }
+  .gal:nth-child(3) { grid-column: 2 / -1; margin-top: 0; }
+  .gal:nth-child(4) { grid-column: 1 / 6; }
+  .gal:nth-child(5) { grid-column: 3 / -1; margin-top: 0; }
+  .gal:nth-child(6) { grid-column: 1 / -1; margin-top: 0; }
+  .gal figcaption { font-size: 11px; letter-spacing: .18em; }
+}
+
+/* ---------- CINTA: «Lujo pop · Rosa y oro…» pasando sola (se para con «reducir movimiento») ---------- */
+.cinta { margin-top: clamp(80px, 10vw, 140px); overflow: hidden; background: var(--burdeos); color: var(--crema); border-top: 1px solid rgba(212, 167, 71, .5); border-bottom: 1px solid rgba(212, 167, 71, .5); }
+.cinta-pista { display: flex; width: max-content; animation: cinta 46s linear infinite; }
+.cinta span { flex: none; padding: 22px 0; font: italic 400 clamp(30px, 4.4vw, 62px)/1 var(--f-tit); white-space: nowrap; }
+.cinta span::after { content: " "; }
+@keyframes cinta { to { transform: translate3d(-50%, 0, 0); } }
+
+/* ---------- CURSOR (solo ratón y sin «reducir movimiento») y BOTONES IMÁN ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1px solid var(--dorado); pointer-events: none; opacity: 0; transition: opacity .3s, width .45s var(--e-sal), height .45s var(--e-sal), margin .45s var(--e-sal), background-color .45s; }
+.cursor.on { opacity: 1; }
+.cursor.grande { width: 70px; height: 70px; margin: -35px 0 0 -35px; background: rgba(212, 167, 71, .14); }
+.iman { transition: translate .6s var(--e-sal), transform .5s var(--e-sal), background-color .35s, color .35s, box-shadow .35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl > span { transform: none; }
+  .cinta-pista { animation: none; }
+  .gal-par { transform: none; }
+}

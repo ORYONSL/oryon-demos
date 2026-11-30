@@ -1,0 +1,102 @@
+/* ============================================================================
+   SUITE · base: reinicio, tipografía, botones, barra de navegación, menú del móvil y pie
+   ============================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.bloqueado { overflow: hidden; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 17px/1.65 var(--f-txt); overflow-x: clip; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--empolvado); color: var(--burdeos); }
+
+/* Títulos: Bodoni Moda (alto contraste, de revista) */
+.tit { font-family: var(--f-tit); font-weight: 400; line-height: .98; letter-spacing: -.025em; font-optical-sizing: auto; text-wrap: balance; }
+.tit em { font-style: italic; font-weight: 400; color: var(--acento-tinta); }
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: var(--t-xs); font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--oro-tinta); }
+.kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; flex: none; }
+.saltar-al { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 18px; border-radius: 999px; background: var(--burdeos); color: var(--crema); }
+.saltar-al:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 28px; border: 0; border-radius: 999px; font: 500 15px var(--f-txt); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; text-decoration: none; white-space: nowrap; transition: transform .5s var(--e-sal), background-color .35s, color .35s, box-shadow .35s; }
+.btn:hover { transform: translateY(-2px); }
+/* Rosa intenso con texto crema: solo en grande y en negrita (contraste 3,8 → texto grande) */
+.btn-rosa { height: 60px; padding: 0 34px; background: var(--rosa); color: var(--crema); font-size: 19px; font-weight: 700; letter-spacing: .06em; box-shadow: 0 18px 40px -18px rgba(217, 67, 125, .95), inset 0 0 0 1px rgba(255, 244, 233, .18); }
+.btn-rosa:hover { background: var(--rosa-tinta); }
+.btn-borde { height: 44px; padding: 0 22px; font-size: 13px; background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.btn-borde:hover { background: var(--crema); color: var(--burdeos); box-shadow: inset 0 0 0 1px var(--crema); }
+.btn-linea { display: inline-flex; align-items: center; gap: 12px; padding: 12px 2px; font-size: 15px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .5s var(--e-sal); }
+.btn-linea svg { width: 22px; height: 22px; flex: none; transition: transform .5s var(--e-sal); }
+.btn-linea:hover svg { transform: translateX(5px); }
+.btn-linea:hover { background-size: 40% 1px; }
+
+/* Logotipo: SUITE en Bodoni, espaciado, con «beauty studio» debajo */
+.marca { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; line-height: 1; }
+.marca-nombre { font: 500 27px/1 var(--f-tit); letter-spacing: .3em; margin-right: -.3em; }
+.marca-sub { font-size: 9.5px; font-weight: 500; letter-spacing: .46em; text-transform: uppercase; opacity: .85; padding-left: 2px; }
+
+/* Barra de navegación: transparente sobre la portada; crema al bajar */
+.nav { position: fixed; left: 0; right: 0; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; padding: 0 var(--g); color: var(--crema); transition: background-color .5s, color .5s, box-shadow .5s, height .5s var(--e-sal); }
+.nav.compacta { height: 70px; background: rgba(255, 244, 233, .9); color: var(--burdeos); box-shadow: 0 1px 0 var(--linea); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+.nav.compacta .btn-borde:hover { background: var(--burdeos); color: var(--crema); box-shadow: inset 0 0 0 1px var(--burdeos); }
+.nav-enlaces { display: flex; gap: 38px; font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.nav-enlaces a { text-decoration: none; padding: 8px 0; background: linear-gradient(currentColor, currentColor) 50% 100% / 0 1px no-repeat; transition: background-size .5s var(--e-sal); }
+.nav-enlaces a:hover { background-size: 100% 1px; }
+.nav-der { display: flex; align-items: center; gap: 16px; }
+.idiomas { display: inline-flex; gap: 2px; }
+.idiomas button { border: 0; background: none; padding: 8px 7px; font-size: 12px; font-weight: 500; letter-spacing: .14em; cursor: pointer; opacity: .8; transition: opacity .3s; }
+.idiomas button:hover { opacity: 1; }
+.idiomas button[aria-pressed=true] { opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.nav-menu { display: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1px currentColor; cursor: pointer; place-items: center; align-content: center; gap: 6px; }
+.nav-menu i { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform .4s var(--e-sal); }
+.nav-menu[aria-expanded=true] i:first-child { transform: translateY(3.75px) rotate(45deg); }
+.nav-menu[aria-expanded=true] i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.nav.con-menu { color: var(--crema); background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.menu-movil { position: fixed; inset: 0; z-index: 35; display: grid; align-content: center; gap: 34px; padding: 100px var(--g) 40px; background: var(--burdeos-2); color: var(--crema); }
+.menu-movil[hidden] { display: none; }
+.menu-movil nav { display: grid; gap: 6px; }
+.menu-movil nav a { font: 400 clamp(38px, 10vw, 56px)/1.15 var(--f-tit); text-decoration: none; }
+.menu-movil nav a:nth-child(2) { font-style: italic; color: var(--empolvado); }
+.menu-movil .btn { justify-self: start; }
+@media (max-width: 1080px) { .nav-enlaces { display: none; } .nav-menu { display: grid; } }
+@media (max-width: 760px) {
+  .nav { height: 70px; } .nav.compacta { height: 62px; }
+  .nav .idiomas, .nav .btn-borde { display: none; }
+  .marca-nombre { font-size: 23px; }
+}
+
+/* Apariciones al bajar (.rv → .visto, js/nucleo/movimiento.js). Sin JavaScript no se esconde nada. */
+.js .rv { opacity: 0; transform: translateY(30px); transition: opacity 1.1s var(--e-sal), transform 1.1s var(--e-sal); transition-delay: var(--rd, 0s); }
+.js .rv.visto { opacity: 1; transform: none; }
+
+/* Pie: contacto y horario */
+.pie { position: relative; padding: clamp(90px, 13vw, 170px) var(--g) 40px; background: var(--burdeos-2); color: var(--crema); overflow: hidden; }
+.pie .kicker { color: var(--dorado); }
+.pie-tit { font-size: var(--t-h2); max-width: 12ch; }
+/* Un arco dorado de línea fina a la derecha (el espejo del salón) */
+.pie::before, .pie::after { content: ""; position: absolute; top: clamp(70px, 9vw, 120px); right: calc(var(--g) + 40px); width: clamp(200px, 22vw, 320px); aspect-ratio: 3 / 4; border: 1px solid rgba(212, 167, 71, .45); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
+.pie::after { right: calc(var(--g) + 54px); top: calc(clamp(70px, 9vw, 120px) + 14px); width: calc(clamp(200px, 22vw, 320px) - 28px); border-color: rgba(212, 167, 71, .22); }
+.pie > * { position: relative; }
+.pie-tit em { color: var(--empolvado); }
+.pie-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: clamp(50px, 7vw, 90px); padding-top: 40px; border-top: 1px solid rgba(255, 244, 233, .18); }
+.pie-cols h3 { font: 500 12px var(--f-txt); letter-spacing: .3em; text-transform: uppercase; color: var(--dorado); margin-bottom: 16px; }
+.pie-cols p, .pie-horario { font-size: 16px; line-height: 1.7; color: rgba(255, 244, 233, .88); }
+.pie-tel small { display: block; font-size: 13px; opacity: .7; }
+.pie-horario { display: grid; grid-template-columns: auto 1fr; gap: 2px 22px; }
+.pie-horario dt { text-transform: capitalize; }
+.pie-horario .hoy { color: var(--crema); font-weight: 500; }
+.pie-fin { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 80px; padding-top: 28px; border-top: 1px solid rgba(255, 244, 233, .18); font-size: 13px; color: rgba(255, 244, 233, .72); }
+.pie-fin .marca-nombre { font-size: 20px; color: var(--crema); margin-right: auto; }
+@media (max-width: 860px) { .pie-cols { grid-template-columns: 1fr; gap: 34px; } .pie::before, .pie::after { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .rv { opacity: 1; transform: none; }
+}

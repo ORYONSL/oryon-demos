@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monstera · Terraza tropical en La Patacona (demo de ORYON)</title>
+<meta name="description" content="Terraza tropical frente al mar en La Patacona: brunch al sol, comidas bajo las palmeras y cócteles al atardecer. Demostración de la plantilla Tropical de ORYON.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0F3D2E">
+<!-- Al compartir el enlace (WhatsApp, redes…): imagen de herramientas/compartir.html, 1200 × 630 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monstera">
+<meta property="og:title" content="Monstera · Terraza tropical en La Patacona">
+<meta property="og:description" content="Brunch al sol, cócteles al atardecer y camas balinesas frente al mar. Reserva tu sitio en un minuto. Demo de ORYON.">
+<meta property="og:image" content="assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monstera: palmeras sobre la terraza, el logotipo de la hoja y el lema «Brunch al sol, cócteles al atardecer».">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/img/compartir.jpg">
+<!-- La misma web en los tres idiomas -->
+<link rel="alternate" hreflang="es" href="?lang=es">
+<link rel="alternate" hreflang="ca" href="?lang=ca">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="alternate" hreflang="x-default" href="./">
+<!-- Datos de restaurante para los buscadores (marcados como demostración) -->
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Restaurant", "name": "Monstera (demo ficticia de ORYON)", "description": "Terraza tropical frente al mar con brunch, cócteles y atardeceres. Local ficticio creado por ORYON como demostración de su plantilla Tropical: los datos son de ejemplo.", "servesCuisine": ["Brunch", "Cocina mediterránea", "Cócteles"], "priceRange": "€€", "acceptsReservations": true, "telephone": "+34 960 000 000", "image": "assets/img/compartir.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Passeig de les Palmeres, 7 (dirección ficticia)", "postalCode": "46120", "addressLocality": "Alboraia", "addressRegion": "València", "addressCountry": "ES"}, "geo": {"@type": "GeoCoordinates", "latitude": 39.4935, "longitude": -0.3237}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "18:00", "closes": "00:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "13:00", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "18:00", "closes": "00:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "13:00", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "18:00", "closes": "00:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "13:00", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "18:00", "closes": "00:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "13:00", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "18:00", "closes": "00:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:30", "closes": "16:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "18:00", "closes": "00:30"}]}
+</script>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Outfit:wght@300..700&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="assets/video/portada.webp" fetchpriority="high" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/video/portada-movil.webp" fetchpriority="high" media="(max-width: 760px)">
+<link rel="stylesheet" href="css/tokens.css?v=202611261733">
+<link rel="stylesheet" href="css/base.css?v=202611261733">
+<link rel="stylesheet" href="css/web.css?v=202611261733">
+<link rel="stylesheet" href="css/reservas.css?v=202611261733">
+<link rel="stylesheet" href="css/secciones.css?v=202611261733">
+<link rel="stylesheet" href="css/carta.css?v=202611261733">
+<script>/* Antes de pintar: hay JavaScript; ¿sale la entrada? No con ?intro=0, un #enlace, la segunda visita, «reducir movimiento», ahorro de datos o conexión lenta */
+(function () { var d = document.documentElement, c = navigator.connection || {}; d.classList.add('js');
+  try { if (/[?&]intro=0/.test(location.search) || location.hash || sessionStorage.getItem('monstera-entrada') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '')) d.classList.add('sin-telon'); else sessionStorage.setItem('monstera-entrada', '1'); } catch (e) { d.classList.add('sin-telon'); } })();</script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<!-- Precarga de los módulos del arranque (la escribe herramientas/sellar-version.mjs) -->
+<!-- precarga -->
+<link rel="modulepreload" href="js/app.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/ruta-panel.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/secciones.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/dialogo.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/iconos.js?v=202611261733">
+<link rel="modulepreload" href="js/nucleo/movimiento.js?v=202611261733">
+<link rel="modulepreload" href="js/nucleo/i18n.js?v=202611261733">
+<link rel="modulepreload" href="config/textos.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/carta-util.js?v=202611261733">
+<link rel="modulepreload" href="js/nucleo/almacen.js?v=202611261733">
+<link rel="modulepreload" href="config/carta.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/hojas.js?v=202611261733">
+<link rel="modulepreload" href="js/nucleo/util.js?v=202611261733">
+<link rel="modulepreload" href="config/secciones.js?v=202611261733">
+<link rel="modulepreload" href="config/negocio.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/regalo.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/ubicacion.js?v=202611261733">
+<link rel="modulepreload" href="config/ubicacion.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/resenas.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/resenas-util.js?v=202611261733">
+<link rel="modulepreload" href="config/resenas.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/galeria.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/visor.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/experiencias.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/agenda.js?v=202611261733">
+<link rel="modulepreload" href="config/reservas.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/reservas.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/mensajes.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/plano.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/cocteles.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/riel.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/carta.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/dia.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/sorprendeme.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/plato-dia.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/fondo-video.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/portada.js?v=202611261733">
+<link rel="modulepreload" href="js/modulos/navegacion.js?v=202611261733">
+<!-- /precarga -->
+</head>
+<body>
+<a class="saltar-al" href="#contenido" data-t="saltar_contenido">Saltar al contenido</a>
+<!-- telon --><div class="telon" id="telon" aria-hidden="true"><div class="th iz" style="left:-16vmax;top:-12vmax;width:62vmax;--g:-24deg"><svg class="hoja hoja-monstera " viewBox="0 0 200 250" aria-hidden="true" focusable="false">
+    <defs><mask id="tmo1"><path d="M100 6 C146 6 186 44 190 100 C194 150 170 196 120 204 C110 205 103 196 100 184 C97 196 90 205 80 204 C30 196 6 150 10 100 C14 44 54 6 100 6 Z" fill="#fff"/><g fill="#000"><path d="M178.4 21.8 Q141 38.3 117.8 56 Q143.8 54.2 178.4 42.2 Z" /><path d="M21.6 21.8 Q59 38.3 82.2 56 Q56.2 54.2 21.6 42.2 Z" /><path d="M193.6 48.9 Q150.2 65.7 121.7 84 Q153.5 83.1 193.6 71.1 Z" /><path d="M6.4 48.9 Q49.8 65.7 78.3 84 Q46.5 83.1 6.4 71.1 Z" /><path d="M199.8 78 Q153.9 95.2 123.3 114 Q157.5 114 199.8 102 Z" /><path d="M0.2 78 Q46.1 95.2 76.7 114 Q42.5 114 0.2 102 Z" /><path d="M197.6 108.9 Q152.6 125.7 122.8 144 Q156.1 143.1 197.6 131.1 Z" /><path d="M2.4 108.9 Q47.4 125.7 77.2 144 Q43.9 143.1 2.4 131.1 Z" /><path d="M186.3 139.8 Q145.8 156.3 119.8 174 Q148.8 172.2 186.3 160.2 Z" /><path d="M13.7 139.8 Q54.2 156.3 80.2 174 Q51.2 172.2 13.7 160.2 Z" /><ellipse cx="114.2" cy="60" rx="4.2" ry="9" transform="rotate(-30 114.2 60)" /><ellipse cx="85.8" cy="60" rx="4.2" ry="9" transform="rotate(30 85.8 60)" /><ellipse cx="115.3" cy="90" rx="4.2" ry="9" transform="rotate(-30 115.3 90)" /><ellipse cx="84.7" cy="90" rx="4.2" ry="9" transform="rotate(30 84.7 90)" /><ellipse cx="114.9" cy="120" rx="4.2" ry="9" transform="rotate(-30 114.9 120)" /><ellipse cx="85.1" cy="120" rx="4.2" ry="9" transform="rotate(30 85.1 120)" /></g></mask></defs>
+    <path d="M100 184 C100 210 97 232 90 250" stroke="#2F7D4F" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <g mask="url(#tmo1)"><path d="M100 6 C146 6 186 44 190 100 C194 150 170 196 120 204 C110 205 103 196 100 184 C97 196 90 205 80 204 C30 196 6 150 10 100 C14 44 54 6 100 6 Z" fill="#2F7D4F"/>
+      <path d="M100 186 C101 140 101 70 100 12" stroke="rgba(167,211,111,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke="rgba(167,211,111,.5)" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M100 38 Q130.8 32 162.4 20" /><path d="M100 38 Q69.2 32 37.6 20" /><path d="M100 66 Q137.6 60 177.6 48" /><path d="M100 66 Q62.4 60 22.4 48" /><path d="M100 96 Q140.4 90 183.8 78" /><path d="M100 96 Q59.6 90 16.2 78" /><path d="M100 126 Q139.4 120 181.6 108" /><path d="M100 126 Q60.6 120 18.4 108" /><path d="M100 156 Q134.3 150 170.3 138" /><path d="M100 156 Q65.7 150 29.7 138" /></g></g>
+  </svg></div><div class="th iz" style="left:-24vmax;top:34vh;width:70vmax;--g:18deg"><svg class="hoja hoja-platanera " viewBox="0 0 300 170" aria-hidden="true" focusable="false">
+    <defs><mask id="tpl2"><path d="M8 104 C40 40 190 18 296 70 C300 72 300 78 296 80 C200 150 52 166 8 104 Z" fill="#fff"/><g stroke="#000" stroke-width="2.6"><path d="M116 34.1 L98 84.1"/><path d="M192 146.9 L176 96.9"/><path d="M252 18 L234 68"/></g></mask></defs>
+    <g mask="url(#tpl2)"><path d="M8 104 C40 40 190 18 296 70 C300 72 300 78 296 80 C200 150 52 166 8 104 Z" fill="#24603D"/>
+      <g stroke="rgba(15,61,46,.28)" stroke-width="1.2"><path d="M30 102.8 L52 54.8" /><path d="M30 102.8 L50 152.8" /><path d="M39 102 L61 54" /><path d="M39 102 L59 152" /><path d="M48 101.1 L70 53.1" /><path d="M48 101.1 L68 151.1" /><path d="M57 100.2 L79 52.2" /><path d="M57 100.2 L77 150.2" /><path d="M66 99.1 L88 51.1" /><path d="M66 99.1 L86 149.1" /><path d="M75 98 L97 50" /><path d="M75 98 L95 148" /><path d="M84 96.8 L106 48.8" /><path d="M84 96.8 L104 146.8" /><path d="M93 95.4 L115 47.4" /><path d="M93 95.4 L113 145.4" /><path d="M102 94 L124 46" /><path d="M102 94 L122 144" /><path d="M111 92.6 L133 44.6" /><path d="M111 92.6 L131 142.6" /><path d="M120 91.1 L142 43.1" /><path d="M120 91.1 L140 141.1" /><path d="M129 89.6 L151 41.6" /><path d="M129 89.6 L149 139.6" /><path d="M138 88.1 L160 40.1" /><path d="M138 88.1 L158 138.1" /><path d="M147 86.6 L169 38.6" /><path d="M147 86.6 L167 136.6" /><path d="M156 85.2 L178 37.2" /><path d="M156 85.2 L176 135.2" /><path d="M165 83.8 L187 35.8" /><path d="M165 83.8 L185 133.8" /><path d="M174 82.5 L196 34.5" /><path d="M174 82.5 L194 132.5" /><path d="M183 81.4 L205 33.4" /><path d="M183 81.4 L203 131.4" /><path d="M192 80.3 L214 32.3" /><path d="M192 80.3 L212 130.3" /><path d="M201 79.3 L223 31.3" /><path d="M201 79.3 L221 129.3" /><path d="M210 78.4 L232 30.4" /><path d="M210 78.4 L230 128.4" /><path d="M219 77.7 L241 29.7" /><path d="M219 77.7 L239 127.7" /><path d="M228 76.9 L250 28.9" /><path d="M228 76.9 L248 126.9" /><path d="M237 76.3 L259 28.3" /><path d="M237 76.3 L257 126.3" /><path d="M246 75.7 L268 27.7" /><path d="M246 75.7 L266 125.7" /><path d="M255 75 L277 27" /><path d="M255 75 L275 125" /><path d="M264 74.4 L286 26.4" /><path d="M264 74.4 L284 124.4" /><path d="M273 73.8 L295 25.8" /><path d="M273 73.8 L293 123.8" /><path d="M282 73.1 L304 25.1" /><path d="M282 73.1 L302 123.1" /></g>
+      <path d="M8 104 C90 80 200 66 298 75" stroke="rgba(246,231,193,.55)" stroke-width="3" fill="none"/></g>
+  </svg></div><div class="th iz" style="left:4vw;top:22vh;width:44vmax;--g:-6deg"><svg class="hoja hoja-monstera " viewBox="0 0 200 250" aria-hidden="true" focusable="false">
+    <defs><mask id="tmo3"><path d="M100 6 C146 6 186 44 190 100 C194 150 170 196 120 204 C110 205 103 196 100 184 C97 196 90 205 80 204 C30 196 6 150 10 100 C14 44 54 6 100 6 Z" fill="#fff"/><g fill="#000"><path d="M178.4 21.8 Q141 38.3 117.8 56 Q143.8 54.2 178.4 42.2 Z" /><path d="M21.6 21.8 Q59 38.3 82.2 56 Q56.2 54.2 21.6 42.2 Z" /><path d="M193.6 48.9 Q150.2 65.7 121.7 84 Q153.5 83.1 193.6 71.1 Z" /><path d="M6.4 48.9 Q49.8 65.7 78.3 84 Q46.5 83.1 6.4 71.1 Z" /><path d="M199.8 78 Q153.9 95.2 123.3 114 Q157.5 114 199.8 102 Z" /><path d="M0.2 78 Q46.1 95.2 76.7 114 Q42.5 114 0.2 102 Z" /><path d="M197.6 108.9 Q152.6 125.7 122.8 144 Q156.1 143.1 197.6 131.1 Z" /><path d="M2.4 108.9 Q47.4 125.7 77.2 144 Q43.9 143.1 2.4 131.1 Z" /><path d="M186.3 139.8 Q145.8 156.3 119.8 174 Q148.8 172.2 186.3 160.2 Z" /><path d="M13.7 139.8 Q54.2 156.3 80.2 174 Q51.2 172.2 13.7 160.2 Z" /><ellipse cx="114.2" cy="60" rx="4.2" ry="9" transform="rotate(-30 114.2 60)" /><ellipse cx="85.8" cy="60" rx="4.2" ry="9" transform="rotate(30 85.8 60)" /><ellipse cx="115.3" cy="90" rx="4.2" ry="9" transform="rotate(-30 115.3 90)" /><ellipse cx="84.7" cy="90" rx="4.2" ry="9" transform="rotate(30 84.7 90)" /><ellipse cx="114.9" cy="120" rx="4.2" ry="9" transform="rotate(-30 114.9 120)" /><ellipse cx="85.1" cy="120" rx="4.2" ry="9" transform="rotate(30 85.1 120)" /></g></mask></defs>
+    <path d="M100 184 C100 210 97 232 90 250" stroke="#14513C" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <g mask="url(#tmo3)"><path d="M100 6 C146 6 186 44 190 100 C194 150 170 196 120 204 C110 205 103 196 100 184 C97 196 90 205 80 204 C30 196 6 150 10 100 C14 44 54 6 100 6 Z" fill="#14513C"/>
+      <path d="M100 186 C101 140 101 70 100 12" stroke="rgba(167,211,111,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke="rgba(167,211,111,.5)" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M100 38 Q130.8 32 162.4 20" /><path d="M100 38 Q69.2 32 37.6 20" /><path d="M100 66 Q137.6 60 177.6 48" /><path d="M100 66 Q62.4 60 22.4 48" /><path d="M100 96 Q140.4 90 183.8 78" /><path d="M100 96 Q59.6 90 16.2 78" /><path d="M100 126 Q139.4 120 181.6 108" /><path d="M100 126 Q60.6 120 18.4 108" /><path d="M100 156 Q134.3 150 170.3 138" /><path d="M100 156 Q65.7 150 29.7 138" /></g></g>
+  </svg></div><div class="th de" style="left:48vw;top:-16vmax;width:62vmax;--g:20deg"><svg class="hoja hoja-monstera " viewBox="0 0 200 250" aria-hidden="true" focusable="false">
+    <defs><mask id="tmo4"><path d="M100 6 C146 6 186 44 190 100 C194 150 170 196 120 204 C110 205 103 196 100 184 C97 196 90 205 80 204 C30 196 6 150 10 100 C14 44 54 6 100 6 Z" fill="#fff"/><g fill="#000"><path d="M178.4 21.8 Q141 38.3 117.8 56 Q143.8 54.2 178.4 42.2 Z" /><path d="M21.6 21.8 Q59 38.3 82.2 56 Q56.2 54.2 21.6 42.2 Z" /><path d="M193.6 48.9 Q150.2 65.7 121.7 84 Q153.5 83.1 193.6 71.1 Z" /><path d="M6.4 48.9 Q49.8 65.7 78.3 84 Q46.5 83.1 6.4 71.1 Z" /><path d="M199.8 78 Q153.9 95.2 123.3 114 Q157.5 114 199.8 102 Z" /><path d="M0.2 78 Q46.1 95.2 76.7 114 Q42.5 114 0.2 102 Z" /><path d="M197.6 108.9 Q152.6 125.7 122.8 144 Q156.1 143.1 197.6 131.1 Z" /><path d="M2.4 108.9 Q47.4 125.7 77.2 144 Q43.9 143.1 2.4 131.1 Z" /><path d="M186.3 139.8 Q145.8 156.3 119.8 174 Q148.8 172.2 186.3 160.2 Z" /><path d="M13.7 139.8 Q54.2 156.3 80.2 174 Q51.2 172.2 13.7 160.2 Z" /><ellipse cx="114.2" cy="60" rx="4.2" ry="9" transform="rotate(-30 114.2 60)" /><ellipse cx="85.8" cy="60" rx="4.2" ry="9" transform="rotate(30 85.8 60)" /><ellipse cx="115.3" cy="90" rx="4.2" ry="9" transform="rotate(-30 115.3 90)" /><ellipse cx="84.7" cy="90" rx="4.2" ry="9" transform="rotate(30 84.7 90)" /><ellipse cx="114.9" cy="120" rx="4.2" ry="9" transform="rotate(-30 114.9 120)" /><ellipse cx="85.1" cy="120" rx="4.2" ry="9" transform="rotate(30 85.1 120)" /></g></mask></defs>
+    <path d="M100 184 C100 210 97 232 90 250" stroke="#24603D" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <g mask="url(#tmo4)"><path d="M100 6 C146 6 186 44 190 100 C194 150 170 196 120 204 C110 205 103 196 100 184 C97 196 90 205 80 204 C30 196 6 150 10 100 C14 44 54 6 100 6 Z" fill="#24603D"/>
+      <path d="M100 186 C101 140 101 70 100 12" stroke="rgba(167,211,111,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke="rgba(167,211,111,.5)" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M100 38 Q130.8 32 162.4 20" /><path d="M100 38 Q69.2 32 37.6 20" /><path d="M100 66 Q137.6 60 177.6 48" /><path d="M100 66 Q62.4 60 22.4 48" /><path d="M100 96 Q140.4 90 183.8 78" /><path d="M100 96 Q59.6 90 16.2 78" /><path d="M100 126 Q139.4 120 181.6 108" /><path d="M100 126 Q60.6 120 18.4 108" /><path d="M100 156 Q134.3 150 170.3 138" /><path d="M100 156 Q65.7 150 29.7 138" /></g></g>
+  </svg></div><div class="th de" style="left:36vw;top:46vh;width:70vmax;--g:-160deg"><svg class="hoja hoja-platanera " viewBox="0 0 300 170" aria-hidden="true" focusable="false">
+    <defs><mask id="tpl5"><path d="M8 104 C40 40 190 18 296 70 C300 72 300 78 296 80 C200 150 52 166 8 104 Z" fill="#fff"/><g stroke="#000" stroke-width="2.6"><path d="M116 34.1 L98 84.1"/><path d="M192 146.9 L176 96.9"/><path d="M252 18 L234 68"/></g></mask></defs>
+    <g mask="url(#tpl5)"><path d="M8 104 C40 40 190 18 296 70 C300 72 300 78 296 80 C200 150 52 166 8 104 Z" fill="#2F7D4F"/>
+      <g stroke="rgba(15,61,46,.28)" stroke-width="1.2"><path d="M30 102.8 L52 54.8" /><path d="M30 102.8 L50 152.8" /><path d="M39 102 L61 54" /><path d="M39 102 L59 152" /><path d="M48 101.1 L70 53.1" /><path d="M48 101.1 L68 151.1" /><path d="M57 100.2 L79 52.2" /><path d="M57 100.2 L77 150.2" /><path d="M66 99.1 L88 51.1" /><path d="M66 99.1 L86 149.1" /><path d="M75 98 L97 50" /><path d="M75 98 L95 148" /><path d="M84 96.8 L106 48.8" /><path d="M84 96.8 L104 146.8" /><path d="M93 95.4 L115 47.4" /><path d="M93 95.4 L113 145.4" /><path d="M102 94 L124 46" /><path d="M102 94 L122 144" /><path d="M111 92.6 L133 44.6" /><path d="M111 92.6 L131 142.6" /><path d="M120 91.1 L142 43.1" /><path d="M120 91.1 L140 141.1" /><path d="M129 89.6 L151 41.6" /><path d="M129 89.6 L149 139.6" /><path d="M138 88.1 L160 40.1" /><path d="M138 88.1 L158 138.1" /><path d="M147 86.6 L169 38.6" /><path d="M147 86.6 L167 136.6" /><path d="M156 85.2 L178 37.2" /><path d="M156 85.2 L176 135.2" /><path d="M165 83.8 L187 35.8" /><path d="M165 83.8 L185 133.8" /><path d="M174 82.5 L196 34.5" /><path d="M174 82.5 L194 132.5" /><path d="M183 81.4 L205 33.4" /><path d="M183 81.4 L203 131.4" /><path d="M192 80.3 L214 32.3" /><path d="M192 80.3 L212 130.3" /><path d="M201 79.3 L223 31.3" /><path d="M201 79.3 L221 129.3" /><path d="M210 78.4 L232 30.4" /><path d="M210 78.4 L230 128.4" /><path d="M219 77.7 L241 29.7" /><path d="M219 77.7 L239 127.7" /><path d="M228 76.9 L250 28.9" /><path d="M228 76.9 L248 126.9" /><path d="M237 76.3 L259 28.3" /><path d="M237 76.3 L257 126.3" /><path d="M246 75.7 L268 27.7" /><path d="M246 75.7 L266 125.7" /><path d="M255 75 L277 27" /><path d="M255 75 L275 125" /><path d="M264 74.4 L286 26.4" /><path d="M264 74.4 L284 124.4" /><path d="M273 73.8 L295 25.8" /><path d="M273 73.8 L293 123.8" /><path d="M282 73.1 L304 25.1" /><path d="M282 73.1 L302 123.1" /></g>
+      <path d="M8 104 C90 80 200 66 298 75" stroke="rgba(246,231,193,.55)" stroke-width="3" fill="none"/></g>
+  </svg></div><div class="th de" style="left:30vw;top:-6vh;width:56vmax;--g:190deg"><svg class="hoja hoja-palmera " viewBox="-20 -40 330 340" aria-hidden="true" focusable="false">
+    <g stroke="#A7D36F" fill="none" stroke-linecap="round"><path d="M12 228 Q110 -8 276 150" stroke-width="4.5"/>
+    <g stroke-width="4.2"><path d="M26.1 196.9 Q44.6 208 66.6 209" /><path d="M26.1 196.9 Q6.1 188 -5.9 169.1" /><path d="M31.7 185.9 Q53.3 198.6 78.6 201.3" /><path d="M31.7 185.9 Q9.6 173.9 -4.3 152" /><path d="M37.3 175.5 Q61.6 189.9 90 194.3" /><path d="M37.3 175.5 Q13.6 160.5 -1.5 135.4" /><path d="M43.1 165.7 Q69.7 181.9 100.6 188.1" /><path d="M43.1 165.7 Q18.3 147.5 2.4 119.3" /><path d="M49 156.5 Q77.5 174.6 110.7 182.7" /><path d="M49 156.5 Q23.6 135.1 7.6 103.8" /><path d="M55 147.8 Q85.1 167.9 120.2 178" /><path d="M55 147.8 Q29.6 123.3 14 88.8" /><path d="M61.1 139.7 Q92.4 161.9 129.1 174.2" /><path d="M61.1 139.7 Q36.3 112 21.8 74.4" /><path d="M67.3 132.2 Q99.4 156.6 137.4 171.1" /><path d="M67.3 132.2 Q43.9 101.5 31.1 60.7" /><path d="M73.6 125.2 Q106.2 151.9 145 168.7" /><path d="M73.6 125.2 Q52.2 91.6 41.9 48" /><path d="M80 118.9 Q112.6 147.9 151.9 166.9" /><path d="M80 118.9 Q61.4 82.6 54.3 36.3" /><path d="M86.5 113.1 Q118.8 144.4 158.1 165.8" /><path d="M86.5 113.1 Q71.5 74.5 68.3 26" /><path d="M93.1 107.8 Q124.6 141.5 163.6 165.2" /><path d="M93.1 107.8 Q82.5 67.6 83.8 17.4" /><path d="M99.8 103.2 Q130.1 139.1 168.5 165" /><path d="M99.8 103.2 Q94.2 62 100.6 10.8" /><path d="M106.6 99.1 Q135.3 137.2 172.6 165.2" /><path d="M106.6 99.1 Q106.5 57.8 118.4 6.5" /><path d="M113.5 95.6 Q140.3 135.6 176.1 165.6" /><path d="M113.5 95.6 Q119.2 55.1 136.7 4.6" /><path d="M120.4 92.7 Q145.1 134.4 179.1 166.1" /><path d="M120.4 92.7 Q132.1 54 154.8 5.3" /><path d="M127.5 90.3 Q149.7 133.5 181.6 166.6" /><path d="M127.5 90.3 Q144.7 54.3 172.4 8.3" /><path d="M134.7 88.6 Q154.2 132.8 183.8 167" /><path d="M134.7 88.6 Q156.9 56 188.7 13.4" /><path d="M142 87.4 Q158.6 132.3 185.8 167.2" /><path d="M142 87.4 Q168.4 58.8 203.6 20.2" /><path d="M149.4 86.7 Q163.1 132 187.7 167.2" /><path d="M149.4 86.7 Q179.1 62.5 216.7 28.2" /><path d="M156.9 86.7 Q167.8 131.8 189.8 167" /><path d="M156.9 86.7 Q189 66.8 228 37" /><path d="M164.4 87.2 Q172.6 131.8 192.1 166.4" /><path d="M164.4 87.2 Q198.1 71.7 237.5 46.1" /><path d="M172.1 88.3 Q177.7 131.9 194.7 165.6" /><path d="M172.1 88.3 Q206.4 76.8 245.5 55.3" /><path d="M179.9 90 Q183.1 132.2 197.9 164.5" /><path d="M179.9 90 Q214 82.2 252.2 64.3" /><path d="M187.8 92.2 Q188.8 132.7 201.5 163.3" /><path d="M187.8 92.2 Q221.1 87.7 257.6 73.2" /><path d="M195.8 95 Q194.8 133.5 205.8 161.9" /><path d="M195.8 95 Q227.7 93.3 262 81.7" /><path d="M203.8 98.4 Q201.3 134.4 210.6 160.4" /><path d="M203.8 98.4 Q233.9 99.1 265.5 89.8" /><path d="M212 102.4 Q208.1 135.6 216.1 158.8" /><path d="M212 102.4 Q239.7 105 268.3 97.7" /><path d="M220.3 106.9 Q215.2 137 222.2 157.1" /><path d="M220.3 106.9 Q245.2 111.1 270.4 105.2" /><path d="M228.7 112.1 Q222.8 138.6 228.9 155.2" /><path d="M228.7 112.1 Q250.3 117.3 271.8 112.5" /><path d="M237.1 117.8 Q230.7 140.4 236.3 153" /><path d="M237.1 117.8 Q255.1 123.7 272.4 119.6" /><path d="M245.7 124 Q239.1 142 244.4 149.9" /><path d="M245.7 124 Q259.2 130.2 271.6 126.3" /><path d="M254.4 130.9 Q247.8 143.8 253.2 146.8" /><path d="M254.4 130.9 Q263.1 136.8 270.3 132.8" /><path d="M263.2 138.3 Q256.4 151.2 261.6 154.2" /><path d="M263.2 138.3 Q272 144.5 279 140.7" /></g></g></svg></div><div class="te"><svg class="emblema" width="92" height="92" viewBox="0 0 100 100" role="img" aria-label="Monstera">
+    <rect width="100" height="100" rx="28" fill="#0F3D2E"/>
+    <g transform="translate(19 14) rotate(-12 31 38) scale(.31)">
+    <defs><mask id="tmo6"><path d="M100 6 C146 6 186 44 190 100 C194 150 170 196 120 204 C110 205 103 196 100 184 C97 196 90 205 80 204 C30 196 6 150 10 100 C14 44 54 6 100 6 Z" fill="#fff"/><g fill="#000"><path d="M189.4 39.5 Q147.7 56.1 123.8 74 Q150.8 72.5 189.4 60.5 Z" /><path d="M10.6 39.5 Q52.3 56.1 76.2 74 Q49.2 72.5 10.6 60.5 Z" /><path d="M200 84 Q154 101.2 127 120 Q157.6 120 200 108 Z" /><path d="M0 84 Q46 101.2 73 120 Q42.4 120 0 108 Z" /><path d="M190.4 131.5 Q148.2 148.1 124.1 166 Q151.4 164.5 190.4 152.5 Z" /><path d="M9.6 131.5 Q51.8 148.1 75.9 166 Q48.6 164.5 9.6 152.5 Z" /></g></mask></defs>
+    
+    <g mask="url(#tmo6)"><path d="M100 6 C146 6 186 44 190 100 C194 150 170 196 120 204 C110 205 103 196 100 184 C97 196 90 205 80 204 C30 196 6 150 10 100 C14 44 54 6 100 6 Z" fill="#A7D36F"/>
+      <path d="M100 186 C101 140 101 70 100 12" stroke="rgba(15,61,46,.35)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke="rgba(15,61,46,.35)" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M100 56 Q135.7 50 173.4 38" /><path d="M100 56 Q64.3 50 26.6 38" /><path d="M100 102 Q140.5 96 184 84" /><path d="M100 102 Q59.5 96 16 84" /><path d="M100 148 Q136.2 142 174.4 130" /><path d="M100 148 Q63.8 142 25.6 130" /></g></g>
+  </g>
+  </svg></div><button class="saltar-telon" type="button" tabindex="-1" data-t="saltar">Saltar</button></div><!-- /telon -->
+
+<header class="nav" id="nav">
+  <a class="nav-marca" href="#portada" aria-label="Monstera"><span id="nav-emblema"></span><b>Monstera</b></a>
+  <nav class="nav-enlaces" aria-label="Secciones">
+    <a href="#dia" data-t="nav_dia">El día</a><a href="#carta" data-t="nav_carta">Carta</a><a href="#cocteles" data-t="nav_cocteles">Cócteles</a><a href="#experiencias" data-t="nav_experiencias">Experiencias</a><a href="#ubicacion" data-t="nav_llegar">Cómo llegar</a>
+  </nav>
+  <div class="nav-der">
+    <span class="estado" id="estado-nav"></span>
+    <div class="idiomas" role="group" data-t-attr="aria-label:idioma"><button type="button" data-lang="es">ES</button><button type="button" data-lang="ca">CA</button><button type="button" data-lang="en">EN</button></div>
+    <a class="btn btn-cta pequeno" href="#reservas" data-t="reservar">Reservar</a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu-movil" data-t-attr="aria-label:menu"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu-movil" id="menu-movil" hidden>
+  <nav aria-label="Secciones"><a href="#dia" data-t="nav_dia"></a><a href="#carta" data-t="nav_carta"></a><a href="#cocteles" data-t="nav_cocteles"></a><a href="#experiencias" data-t="nav_experiencias"></a><a href="#ubicacion" data-t="nav_llegar"></a></nav>
+  <div class="idiomas" role="group" data-t-attr="aria-label:idioma"><button type="button" data-lang="es">ES</button><button type="button" data-lang="ca">CA</button><button type="button" data-lang="en">EN</button></div>
+</div>
+
+<main id="contenido">
+  <section class="portada oscuro" id="portada" aria-labelledby="p-tit">
+    <div class="portada-fondo" data-video="portada" data-foco="55% 50%" data-prioridad></div>
+    <div class="portada-velo" aria-hidden="true"></div>
+    <div class="portada-hojas" id="portada-hojas" aria-hidden="true"></div>
+    <div class="portada-in">
+      <p class="kicker brota" data-t="p_kicker">Terraza tropical frente al mar · La Patacona</p>
+      <h1 class="tit brota" id="p-tit" data-t="p_tit">Brunch al sol, <em>cócteles al atardecer.</em></h1>
+      <p class="portada-txt brota" data-t="p_txt">Hojas de monstera, el mar a treinta pasos y una mesa que es tuya toda la tarde.</p>
+      <div class="acciones brota"><a class="btn btn-cta" href="#reservas" data-t="reservar_mesa">Reservar mesa</a><a class="btn btn-claro" href="#carta" data-t="p_carta">Ver la carta</a></div>
+      <ul class="datos brota" aria-live="polite"><li class="estado" id="estado-portada"></li><li class="dato-sol" id="sol"></li><li data-t="p_mar">A 30 pasos del mar</li></ul>
+    </div>
+    <p class="bajar" aria-hidden="true"><span data-t="p_bajar">Baja: la terraza te espera</span><i></i></p>
+  </section>
+
+  <section class="dia" id="dia" aria-labelledby="d-tit">
+    <div class="dia-cab wrap">
+      <div><p class="kicker" data-t="d_kicker">Un día en Monstera</p><h2 class="tit" id="d-tit" data-t="d_tit">Del brunch <em>al último cóctel.</em></h2></div>
+      <p data-t="d_txt">La terraza cambia con la luz, y esta web también: mira lo que toca ahora mismo.</p>
+    </div>
+    <ol class="momentos" id="momentos">
+      <li class="momento" data-momento="manana"><div class="momento-fondo" data-video="brunch" data-foco="62% 50%"></div>
+        <div class="momento-txt"><span class="momento-ahora" data-t="ahora">Ahora</span><p class="momento-h" data-t="m_brunch_h"></p><h3 class="tit" data-t="m_brunch_t"></h3><p data-t="m_brunch_b"></p></div></li>
+      <li class="momento" data-momento="tarde"><div class="momento-fondo" data-video="comida" data-foco="55% 50%"></div>
+        <div class="momento-txt"><span class="momento-ahora" data-t="ahora">Ahora</span><p class="momento-h" data-t="m_comida_h"></p><h3 class="tit" data-t="m_comida_t"></h3><p data-t="m_comida_b"></p></div></li>
+      <li class="momento" data-momento="noche"><div class="momento-fondo" data-video="sunset" data-foco="68% 50%"></div>
+        <div class="momento-txt"><span class="momento-ahora" data-t="ahora">Ahora</span><p class="momento-h" data-t="m_sunset_h"></p><h3 class="tit" data-t="m_sunset_t"></h3><p data-t="m_sunset_b"></p></div></li>
+    </ol>
+  </section>
+
+  <section class="carta" id="carta" aria-labelledby="c-tit">
+    <div class="carta-cab wrap">
+      <div><p class="kicker" data-t="c_kicker">La carta</p><h2 class="tit" id="c-tit" data-t="c_tit">Producto de aquí, <em>alma tropical.</em></h2></div>
+      <p data-t="c_txt">Huerta valenciana, pescado de la lonja y fruta de verdad. Filtra por lo que comes y te enseñamos solo lo tuyo.</p>
+    </div>
+    <div class="wrap" id="plato-dia"></div>
+    <div class="carta-zona">
+    <div class="carta-barra wrap">
+      <div class="pestanas" id="carta-pestanas" role="tablist" data-t-attr="aria-label:c_secciones"></div>
+      <div class="filtros" id="carta-filtros" role="group" data-t-attr="aria-label:fi_grupo"></div>
+      <div class="al-panel" id="al-panel" hidden></div>
+    </div>
+    <div class="carta-info wrap"><p class="carta-cuenta" id="carta-cuenta" aria-live="polite"></p><p class="carta-nota" id="carta-nota" hidden></p></div>
+    <ul class="platos wrap" id="platos" role="tabpanel"></ul>
+    </div>
+    <div class="wrap" id="sorprendeme"></div>
+    <div class="wrap">
+      <details class="ct" id="carta-completa">
+        <summary><span data-t="ct_tit">Toda la carta y los alérgenos</span><i aria-hidden="true"></i></summary>
+        <div class="ct-cols"></div>
+        <p class="ct-nota" data-t="ct_nota"></p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cocteles oscuro" id="cocteles" aria-labelledby="co-tit">
+    <div class="cocteles-fondo" data-video="noche" data-foco="50% 50%"></div>
+    <div class="cocteles-cab wrap">
+      <div><p class="kicker" data-t="co_kicker">Cócteles</p><h2 class="tit" id="co-tit" data-t="co_tit">Se sirven <em>solos.</em></h2></div>
+      <p data-t="co_txt">Fruta de verdad y el sunset de fondo. Los vasos pasan solos; si quieres, desliza tú.</p>
+    </div>
+    <div class="cocteles-barra wrap">
+      <button type="button" class="chip chip-oscuro" id="solo-sin" aria-pressed="false"><span class="ico-sin"></span><span data-t="co_solo_sin">Solo sin alcohol</span></button>
+      <button type="button" class="chip chip-oscuro" id="cocteles-pausa"></button>
+    </div>
+    <div class="wrap"><div class="cb" id="riel-cocteles"></div></div>
+    <div class="wrap"><div class="beb-ficha" id="coctel-ficha" aria-live="polite"></div></div>
+  </section>
+
+  <section class="experiencias" id="experiencias" aria-labelledby="ex-tit">
+    <div class="sec-cab wrap">
+      <div><p class="kicker" data-t="ex_kick">Experiencias</p><h2 class="tit" id="ex-tit" data-t="ex_tit"></h2></div>
+      <p data-t="ex_lead"></p>
+    </div>
+    <div class="wrap" id="experiencias-app"></div>
+  </section>
+
+  <section class="galeria" id="galeria" aria-labelledby="ga-tit">
+    <div class="sec-cab wrap">
+      <div><p class="kicker" data-t="ga_kick">Galería</p><h2 class="tit" id="ga-tit" data-t="ga_tit"></h2></div>
+      <p data-t="ga_lead"></p>
+    </div>
+    <div class="wrap" id="galeria-app"></div>
+  </section>
+
+  <section class="reservas" id="reservas" aria-labelledby="rs-tit">
+    <div class="reservas-cab wrap">
+      <div><p class="kicker" data-t="rs_kick">Reservas</p><h2 class="tit" id="rs-tit" data-t="rs_tit">Tu sitio <em>frente al mar.</em></h2></div>
+      <p data-t="rs_lead">Elige día y hora, escoge tu sitio en el plano de la terraza y recibe la confirmación al momento.</p>
+    </div>
+    <div class="wrap" id="reservas-app"></div>
+  </section>
+
+  <section class="resenas" id="resenas" aria-labelledby="re-tit">
+    <div class="sec-cab wrap">
+      <div><p class="kicker" data-t="re_kick">Reseñas</p><h2 class="tit" id="re-tit" data-t="re_tit"></h2></div>
+      <p data-t="re_lead"></p>
+    </div>
+    <div class="wrap" id="resenas-app"></div>
+  </section>
+
+  <section class="ubicacion" id="ubicacion" aria-labelledby="ub-tit">
+    <div class="sec-cab wrap">
+      <div><p class="kicker" data-t="ub_kick">Cómo llegar</p><h2 class="tit" id="ub-tit" data-t="ub_tit"></h2></div>
+      <p data-t="ub_lead"></p>
+    </div>
+    <div class="wrap" id="ubicacion-app"></div>
+  </section>
+
+  <section class="regalo" id="regalo" aria-labelledby="rg-tit">
+    <div class="sec-cab wrap">
+      <div><p class="kicker" data-t="rg_kick">Tarjeta regalo</p><h2 class="tit" id="rg-tit" data-t="rg_tit"></h2></div>
+      <p data-t="rg_lead"></p>
+    </div>
+    <div class="wrap" id="regalo-app"></div>
+  </section>
+</main>
+
+<footer class="pie" id="pie"></footer>
+<a class="barra-movil btn btn-cta" href="#reservas" data-t="reservar_mesa">Reservar mesa</a>
+<script type="module" src="js/app.js?v=202611261733"></script>
+</body>
+</html>

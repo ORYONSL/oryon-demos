@@ -1,0 +1,56 @@
+/* ============================================================================
+   SUITE · variables de marca (piel «Lujo pop» del motor de plantillas ORYON)
+   Los nombres dicen la FUNCIÓN del color (fondo, tinta, acento…), no el color.
+   Contrastes comprobados (AA):
+     burdeos sobre crema 9,4 · burdeos sobre rosa empolvado 6,7 · crema sobre burdeos 9,4
+     dorado sobre burdeos 4,6 (texto pequeño solo sobre burdeos) · rosa-tinta #B32B63 sobre crema 5,6
+     rosa intenso: solo botones grandes con texto crema (3,8, negrita ≥ 18,7 px) o como detalle
+     oro-tinta #7E5E19 para texto dorado sobre crema (5,5)
+   ============================================================================ */
+:root {
+  /* Paleta SUITE */
+  --empolvado: #F5C5D5;
+  --rosa: #D9437D;
+  --rosa-tinta: #B32B63;
+  --burdeos: #76213F;
+  --burdeos-2: #5C1830;
+  --crema: #FFF4E9;
+  --dorado: #D4A747;
+  --oro-tinta: #7E5E19;
+  --oro-claro: #F1D9A0;
+
+  /* Funciones */
+  --fondo: var(--crema);
+  --superficie: #FFFFFF;
+  --superficie-2: #FBE3EA;
+  --tinta: var(--burdeos);
+  --tinta-2: #8C3A57;
+  --tinta-3: #8A5A66;
+  --acento: var(--rosa);
+  --acento-tinta: var(--rosa-tinta);
+  --linea: rgba(118, 33, 63, .14);
+  --linea-f: rgba(118, 33, 63, .28);
+  --oro: linear-gradient(100deg, #B8892F 0%, #F1D9A0 38%, #D4A747 62%, #9C7425 100%);
+
+  /* Tipografías: serif editorial de lujo (Bodoni Moda) y sans moderna (Jost) */
+  --f-tit: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --f-txt: 'Jost', system-ui, sans-serif;
+  --t-xs: 12px;
+  --t-h2: clamp(40px, 5.4vw, 84px);
+  --t-h1: clamp(52px, 7.6vw, 128px);
+
+  /* Forma: arcos (como los espejos del salón) y esquinas suaves */
+  --r-s: 10px;
+  --r-m: 18px;
+  --r-l: 30px;
+  --r-arco: 999px 999px 18px 18px;
+  --sombra-1: 0 1px 0 rgba(118, 33, 63, .05), 0 20px 44px -24px rgba(118, 33, 63, .35);
+  --sombra-2: 0 34px 80px -34px rgba(92, 24, 48, .55);
+  --g: clamp(20px, 5vw, 80px);
+
+  /* Movimiento: suave, como un pelo al viento (nunca brusco) */
+  --e-sal: cubic-bezier(.2, .8, .2, 1);
+  --e-seda: cubic-bezier(.65, 0, .35, 1);
+  --vh: 100vh;
+}
+@supports (height: 100svh) { :root { --vh: 100svh; } }

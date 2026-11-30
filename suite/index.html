@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suite · Beauty studio en València (demo de ORYON)</title>
+<meta name="description" content="Cabello, uñas, piel y mirada en un estudio de belleza de lujo pop. Demostración de la plantilla de belleza de ORYON.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#5C1830">
+<!-- Al compartir el enlace (WhatsApp, redes…). Falta la imagen propia de 1200 × 630: de momento, la portada -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Suite">
+<meta property="og:title" content="Suite · Beauty studio en València">
+<meta property="og:description" content="Cabello, uñas, piel y mirada en un espacio pensado solo para ti. Demo de ORYON.">
+<meta property="og:image" content="assets/img/portada.webp">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="?lang=es">
+<link rel="alternate" hreflang="ca" href="?lang=ca">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="alternate" hreflang="x-default" href="./">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300..700&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="assets/img/portada.webp" imagesrcset="assets/img/portada-peq.webp 900w, assets/img/portada.webp 1672w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/tokens.css?v=202611301914">
+<link rel="stylesheet" href="css/base.css?v=202611301914">
+<link rel="stylesheet" href="css/portada.css?v=202611301914">
+<link rel="stylesheet" href="css/secciones.css?v=202611301914">
+<script>document.documentElement.classList.add('js');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<!-- Precarga de los módulos del arranque (la escribe herramientas/sellar-version.mjs) -->
+<!-- precarga -->
+<link rel="modulepreload" href="js/app.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/cursor.js?v=202611301914">
+<link rel="modulepreload" href="js/nucleo/movimiento.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/pie.js?v=202611301914">
+<link rel="modulepreload" href="config/negocio.js?v=202611301914">
+<link rel="modulepreload" href="js/nucleo/i18n.js?v=202611301914">
+<link rel="modulepreload" href="config/textos.js?v=202611301914">
+<link rel="modulepreload" href="js/nucleo/util.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/galeria.js?v=202611301914">
+<link rel="modulepreload" href="config/servicios.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/servicios.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/hebras.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/partir.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/portada.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/cabello.js?v=202611301914">
+<link rel="modulepreload" href="js/modulos/navegacion.js?v=202611301914">
+<!-- /precarga -->
+<script type="module" src="js/app.js?v=202611301914"></script>
+</head>
+<body>
+<a class="saltar-al" href="#contenido" data-t="saltar_contenido">Saltar al contenido</a>
+
+<!-- ============ NAVEGACIÓN ============ -->
+<header class="nav" id="nav">
+  <a class="marca" href="#inicio" aria-label="Suite · inicio">
+    <span class="marca-nombre">SUITE</span><span class="marca-sub">beauty studio</span>
+  </a>
+  <nav class="nav-enlaces" aria-label="Principal">
+    <a href="#experiencia" data-t="nav_experiencia">La experiencia</a>
+    <a href="#tratamientos" data-t="nav_tratamientos">Tratamientos</a>
+    <a href="#galeria" data-t="nav_galeria">Galería</a>
+    <a href="#contacto" data-t="nav_contacto">Contacto</a>
+  </nav>
+  <div class="nav-der">
+    <div class="idiomas" role="group" data-t-attr="aria-label:idioma" aria-label="Idioma">
+      <button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="ca" lang="ca">CA</button><button type="button" data-lang="en" lang="en">EN</button>
+    </div>
+    <a class="btn btn-borde" href="#contacto" data-t="reservar">Reservar</a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu-movil" data-t-attr="aria-label:menu" aria-label="Menú"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu-movil" id="menu-movil" hidden>
+  <nav aria-label="Menú">
+    <a href="#experiencia" data-t="nav_experiencia">La experiencia</a>
+    <a href="#tratamientos" data-t="nav_tratamientos">Tratamientos</a>
+    <a href="#galeria" data-t="nav_galeria">Galería</a>
+    <a href="#contacto" data-t="nav_contacto">Contacto</a>
+  </nav>
+  <div class="idiomas" role="group" data-t-attr="aria-label:idioma" aria-label="Idioma">
+    <button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="ca" lang="ca">CA</button><button type="button" data-lang="en" lang="en">EN</button>
+  </div>
+  <a class="btn btn-rosa" href="#contacto" data-t="reservar_cita">Reservar cita</a>
+</div>
+
+<main id="contenido">
+  <!-- ============ PORTADA: la melena al viento (js/modulos/cabello.js) ============ -->
+  <section class="portada" id="inicio" aria-labelledby="p-tit">
+   <div class="portada-fija">
+    <p class="portada-letras" aria-hidden="true">SUITE</p>
+    <div class="portada-marco" aria-hidden="true"></div>
+    <div class="portada-ventana">
+      <div class="portada-media">
+        <div class="portada-zoom cabello">
+          <img src="assets/img/portada.webp" srcset="assets/img/portada-peq.webp 900w, assets/img/portada.webp 1672w" sizes="100vw" width="1672" height="941" alt="Una mujer de espaldas con una melena castaña, larga y ondulada al viento, en un salón rosa con un espejo en arco dorado." data-t-attr="alt:p_alt" fetchpriority="high">
+        </div>
+      </div>
+      <div class="portada-velo" aria-hidden="true"></div>
+    </div>
+      <div class="portada-in">
+        <p class="kicker entra" data-t="p_kicker">Beauty studio · València</p>
+        <h1 class="tit portada-tit" id="p-tit" data-t="p_tit" data-partir="carga">Belleza que <em>deja huella.</em></h1>
+        <div class="portada-pie entra">
+          <p class="portada-txt" data-t="p_txt">Cabello, uñas, piel y mirada en un espacio pensado solo para ti. Lujo, sin prisas.</p>
+          <div class="portada-acciones">
+            <a class="btn btn-rosa" href="#contacto" data-t="reservar_cita">Reservar cita</a>
+            <a class="btn-linea" href="#tratamientos"><span data-t="p_ver">Ver tratamientos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <a class="bajar" href="#experiencia"><span class="bajar-hilo" aria-hidden="true"></span><span data-t="p_bajar">Descubre Suite</span></a>
+      <button class="pausa" type="button">
+        <svg class="ico-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        <span data-t="p_movimiento">Pausar el movimiento</span>
+      </button>
+   </div>
+  </section>
+
+  <!-- ============ LA EXPERIENCIA: la melena se convierte en hebras (js/modulos/hebras.js) ============ -->
+  <section class="hebras" id="experiencia" aria-labelledby="h-tit">
+    <svg class="hebras-svg" aria-hidden="true" focusable="false"></svg>
+    <div class="hebras-in">
+      <p class="kicker rv" data-t="h_kicker">La experiencia</p>
+      <h2 class="tit hebras-tit" id="h-tit" data-t="h_tit" data-partir>Cada melena cuenta <em>una historia.</em></h2>
+      <p class="hebras-txt rv" data-t="h_txt">Aquí el tiempo va más lento: un café, música suave y manos expertas que escuchan antes de tocar.</p>
+    </div>
+  </section>
+
+  <!-- ============ TRATAMIENTOS (avance: la carta completa llega en la siguiente fase) ============ -->
+  <section class="tratamientos" id="tratamientos" aria-labelledby="t-tit">
+    <div class="trat-cab">
+      <p class="kicker rv" data-t="t_kicker">Tratamientos</p>
+      <h2 class="tit trat-tit" id="t-tit" data-t="t_tit" data-partir>Todo lo que te hace <em>sentir tú.</em></h2>
+      <p class="trat-txt rv" data-t="t_txt">Del primer café a la última pincelada, cada cita es una pequeña escapada.</p>
+    </div>
+    <ol class="trat-lista" data-servicios></ol>
+    <p class="trat-pronto rv" data-t="t_nota">Categorías de ejemplo, sacadas de las fotos del estudio. Sin precios: los pone cada estudio.</p>
+  </section>
+
+  <!-- ============ GALERÍA «LA CAMPAÑA» (js/modulos/galeria.js, fotos en config/servicios.js) ============ -->
+  <section class="galeria" id="galeria" aria-labelledby="g-tit">
+    <div class="gal-cab">
+      <p class="kicker rv" data-t="g_kicker">La campaña</p>
+      <h2 class="tit gal-tit" id="g-tit" data-t="g_tit" data-partir>Rosa, oro <em>y tú.</em></h2>
+      <p class="gal-txt rv" data-t="g_txt">Un estudio pensado como una suite: luz cálida, mármol rosa y detalles dorados.</p>
+    </div>
+    <div class="gal-rejilla" data-galeria></div>
+    <div class="cinta" aria-hidden="true"><div class="cinta-pista"><span data-t="cinta"></span><span data-t="cinta"></span><span data-t="cinta"></span><span data-t="cinta"></span></div></div>
+  </section>
+</main>
+
+<!-- Panel «Más información» de cada servicio (lo rellena js/modulos/servicios.js) -->
+<dialog class="panel" id="panel-servicio" aria-labelledby="panel-tit">
+  <div class="panel-in">
+    <button class="panel-cerrar" type="button" data-t-attr="aria-label:s_cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <figure class="panel-foto"><img alt="" width="740" height="941"></figure>
+    <div class="panel-txt">
+      <p class="kicker panel-n"></p>
+      <h2 class="tit panel-tit" id="panel-tit"></h2>
+      <p class="panel-largo"></p>
+      <p class="panel-nota" data-t="s_nota"></p>
+      <a class="btn btn-rosa" href="#contacto" data-t="reservar_cita">Reservar cita</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ PIE: contacto y horario (js/modulos/pie.js) ============ -->
+<footer class="pie" id="contacto" aria-labelledby="f-tit">
+  <div class="pie-cab">
+    <p class="kicker" data-t="f_kicker">Contacto</p>
+    <h2 class="tit pie-tit" id="f-tit" data-t="f_tit" data-partir>Tu momento <em>te espera.</em></h2>
+  </div>
+  <div class="pie-cols">
+    <div>
+      <h3 data-t="f_visitanos">Visítanos</h3>
+      <p class="pie-dir"></p>
+    </div>
+    <div>
+      <h3 data-t="f_llamanos">Llámanos o escríbenos</h3>
+      <p class="pie-tel"></p>
+    </div>
+    <div>
+      <h3 data-t="f_horario">Horario</h3>
+      <dl class="pie-horario"></dl>
+    </div>
+  </div>
+  <div class="pie-fin">
+    <span class="marca-nombre">SUITE</span>
+    <p data-t="demo">Demostración de ORYON: Suite es un estudio ficticio y los datos son de ejemplo.</p>
+    <p data-t="f_hecho">Plantilla de belleza de ORYON</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- DEMO PRIVADA DE ORYON: no se publica ni se indexa (mientras sea una demostración, se queda así) -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa Azul · Tasca mediterránea en València (demo de ORYON)</title>
+<meta name="description" content="Brasa Azul, tasca mediterránea en el Carmen de València: cocina de brasa de encina, vino de la tierra y sobremesa sin reloj. Reserva tu mesa en línea. Local ficticio: demostración de ORYON.">
+<!-- Al compartir por WhatsApp o redes (Open Graph). Al publicar de verdad, estas rutas deben ser direcciones completas (https://…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brasa Azul">
+<meta property="og:title" content="Brasa Azul · Tasca mediterránea en València">
+<meta property="og:description" content="Cocina de brasa, vino de la tierra y sobremesa sin reloj. Reserva tu mesa en un minuto. Demo de ORYON.">
+<meta property="og:image" content="assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brasa Azul, tasca mediterránea en València: la sala con lámparas de mimbre y el logotipo de azulejo.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/img/compartir.jpg">
+<!-- La misma página en cada idioma (?lang=) -->
+<link rel="alternate" hreflang="es" href="?lang=es">
+<link rel="alternate" hreflang="ca" href="?lang=ca">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<!-- Fuentes: se piden desde el principio pero sin frenar la primera pintura (mientras llegan, se ve la letra del sistema) -->
+<link rel="stylesheet" data-fuentes href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Manrope:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Manrope:wght@400..700&display=swap"></noscript>
+<link rel="preload" as="image" href="assets/img/escenas/sala-entrada.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/tokens.css?v=202611241732">
+<link rel="stylesheet" href="css/base.css?v=202611241732">
+<link rel="stylesheet" href="css/componentes.css?v=202611241732">
+<link rel="stylesheet" href="css/portada.css?v=202611241732">
+<link rel="stylesheet" href="css/cine.css?v=202611241732">
+<link rel="stylesheet" href="css/carta.css?v=202611241732">
+<link rel="stylesheet" href="css/reservas.css?v=202611241732">
+<link rel="stylesheet" href="css/resenas.css?v=202611241732">
+<link rel="stylesheet" href="css/secciones.css?v=202611241732">
+<!-- El panel del dueño (#panel) carga su propia hoja (css/panel.css) solo cuando se abre -->
+<!-- Marca que hay JavaScript: solo entonces se esconden las cosas que luego se animan (sin JS, todo se ve) -->
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Brasa Azul (demo ficticia de ORYON)","description":"Tasca mediterránea con cocina de brasa. Local ficticio creado por ORYON como demostración.","servesCuisine":["Mediterránea","Valenciana","Brasa"],"priceRange":"€€","currenciesAccepted":"EUR","acceptsReservations":"True","hasMenu":"#carta","image":["assets/img/compartir.jpg","assets/img/galeria/sala.webp"],"telephone":"+34 960 000 000","email":"hola@brasaazul.demo","address":{"@type":"PostalAddress","streetAddress":"Carrer del Taulell, 12","addressLocality":"València","postalCode":"46003","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":39.4699,"longitude":-0.3763},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Sunday"],"opens":"13:00","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Sunday"],"opens":"20:00","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"13:00","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"20:00","closes":"00:30"}],"potentialAction":{"@type":"ReserveAction","target":"#reservas"}}
+</script>
+<!-- Precarga de los módulos del arranque (lista generada a partir de js/app.js; el panel del dueño no va aquí: se carga al abrirlo) -->
+<link rel="modulepreload" href="js/app.js?v=202611241732">
+<link rel="modulepreload" href="js/nucleo/tema.js?v=202611241732">
+<link rel="modulepreload" href="config/negocio.js?v=202611241732">
+<link rel="modulepreload" href="js/nucleo/i18n.js?v=202611241732">
+<link rel="modulepreload" href="config/textos.js?v=202611241732">
+<link rel="modulepreload" href="js/nucleo/movimiento.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/azulejo.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/navegacion.js?v=202611241732">
+<link rel="modulepreload" href="js/nucleo/util.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/iconos.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/portada.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/secciones.js?v=202611241732">
+<link rel="modulepreload" href="config/secciones.js?v=202611241732">
+<link rel="modulepreload" href="js/nucleo/almacen.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/carta-util.js?v=202611241732">
+<link rel="modulepreload" href="config/carta.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/dialogo.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/cine.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/carta.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/rueda.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/bebidas.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/riel.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/plato-dia.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/sorprendeme.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/reservas.js?v=202611241732">
+<link rel="modulepreload" href="config/reservas.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/plano.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/mensajes.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/agenda.js?v=202611241732">
+<link rel="modulepreload" href="config/panel.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/ubicacion.js?v=202611241732">
+<link rel="modulepreload" href="config/ubicacion.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/resenas.js?v=202611241732">
+<link rel="modulepreload" href="config/resenas.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/resenas-util.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/galeria.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/visor.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/historia.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/experiencias.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/regalo.js?v=202611241732">
+<link rel="modulepreload" href="js/modulos/ruta-panel.js?v=202611241732">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><img class="intro-estatico" src="assets/img/favicon.svg" alt="" width="132" height="132"></div>
+<header id="nav" class="nav"></header>
+
+<main id="contenido">
+  <!-- I · PORTADA: la puerta del restaurante -->
+  <section id="portada" class="portada" aria-labelledby="titulo">
+    <div class="escenario">
+      <div class="luz" aria-hidden="true"></div>
+      <p class="p-kicker se-va"><span class="kicker" data-t="kicker">Tasca mediterránea · València</span></p>
+      <h1 class="palabras" id="titulo" aria-label="Brasa Azul"><span class="pal izq" aria-hidden="true">Brasa</span><span class="pal der" aria-hidden="true">Azul</span></h1>
+      <div class="arco" id="arco"><div class="vano"><img src="assets/img/escenas/sala-entrada.webp" width="1920" height="1080" alt="" data-t-attr="alt:alt_portada" fetchpriority="high" decoding="async"></div></div>
+      <div class="umbral se-va" aria-hidden="true"></div>
+      <div class="bajo se-va">
+        <p class="lema" data-t="lema">Cocina de brasa, vino de la tierra y <em>sobremesa sin reloj.</em></p>
+        <div class="acciones">
+          <a class="btn" href="#reservas"><span data-t="reservar_mesa">Reservar mesa</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+          <a class="btn secundario" href="#carta"><span data-t="ver_carta">Ver la carta</span></a>
+        </div>
+      </div>
+      <div class="pie-portada se-va"><p class="atardecer" id="atardecer"></p><p class="bajar"><span data-t="bajar">Baja para entrar</span><i></i></p></div>
+      <div class="oscurece" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- II · LA NOCHE EN BRASA AZUL: la película con scroll (js/modulos/cine.js).
+       Sin JavaScript o con «reducir movimiento» se lee como seis bloques con foto y texto. -->
+  <section id="cine" class="cine" data-tema="oscuro" aria-labelledby="cine-t">
+    <header class="cine-cab">
+      <p class="kicker" data-t="cine_kick">Seis escenas · una noche</p>
+      <h2 class="h1" id="cine-t" data-t="cine_tit">La noche en <em>Brasa Azul.</em></h2>
+      <p data-t="cine_txt">De la puerta a la sobremesa, en seis escenas.</p>
+    </header>
+    <ol class="cine-lista">
+      <li class="cine-escena" id="escena-llegada">
+        <figure class="cine-foto"><picture><source media="(max-width: 760px)" srcset="assets/img/escenas/cine-llegada-movil.webp" width="540" height="960"><img src="assets/img/escenas/cine-llegada.webp" width="1600" height="900" alt="Dos amigas entran en la tasca por la puerta." data-t-attr="alt:alt_llegada" loading="lazy" decoding="async" style="object-position:30% 50%"></picture></figure>
+        <div class="cine-texto">
+          <p class="cine-num"><span class="cine-rom" aria-hidden="true"><b>I</b></span><span data-t="e_llegada">Llegada</span></p>
+          <h3 class="cine-tit" data-t="f_llegada">Aquí se viene a <em>quedarse.</em></h3>
+          <p class="cine-cuerpo" data-t="b_llegada">Una puerta de madera, el murmullo de la sala y alguien que te saluda por tu nombre. La mesa es tuya toda la noche.</p>
+          <ul class="cine-datos" data-datos="d_llegada"></ul>
+        </div>
+      </li>
+      <li class="cine-escena" id="escena-sala">
+        <figure class="cine-foto"><picture><source media="(max-width: 760px)" srcset="assets/img/escenas/cine-sala-movil.webp" width="540" height="960"><img src="assets/img/escenas/cine-sala.webp" width="1600" height="900" alt="La sala: lámparas de mimbre, vigas de madera y la barra de azulejo azul." data-t-attr="alt:alt_sala" loading="lazy" decoding="async"></picture></figure>
+        <div class="cine-texto">
+          <p class="cine-num"><span class="cine-rom" aria-hidden="true"><b>II</b></span><span data-t="e_sala">La sala</span></p>
+          <h3 class="cine-tit" data-t="f_sala">Azulejo, madera y <em>sobremesa.</em></h3>
+          <p class="cine-cuerpo" data-t="b_sala">Lámparas de mimbre, vigas de madera y una barra de azulejo azul. Aquí nadie mira el reloj.</p>
+          <ul class="cine-datos" data-datos="d_sala"></ul>
+        </div>
+      </li>
+      <li class="cine-escena" id="escena-cocina">
+        <figure class="cine-foto"><picture><source media="(max-width: 760px)" srcset="assets/img/escenas/cine-cocina-movil.webp" width="540" height="960"><img src="assets/img/escenas/cine-cocina.webp" width="1600" height="900" alt="Un pan dorándose en el horno de leña." data-t-attr="alt:alt_cocina" loading="lazy" decoding="async"></picture></figure>
+        <div class="cine-texto">
+          <p class="cine-num"><span class="cine-rom" aria-hidden="true"><b>III</b></span><span data-t="e_cocina">La cocina</span></p>
+          <h3 class="cine-tit" data-t="f_cocina">Brasa, producto y <em>prisa ninguna.</em></h3>
+          <p class="cine-cuerpo" data-t="b_cocina">Pan de masa madre, horno de leña y brasa de encina. Cada plato sale cuando tiene que salir.</p>
+          <ul class="cine-datos" data-datos="d_cocina"></ul>
+        </div>
+      </li>
+      <li class="cine-escena" id="escena-compartir">
+        <figure class="cine-foto"><picture><source media="(max-width: 760px)" srcset="assets/img/escenas/cine-compartir-movil.webp" width="540" height="960"><img src="assets/img/escenas/cine-compartir.webp" width="1600" height="900" alt="Una familia comparte varios platos en la misma mesa." data-t-attr="alt:alt_compartir" loading="lazy" decoding="async" style="object-position:45% 50%"></picture></figure>
+        <div class="cine-texto">
+          <p class="cine-num"><span class="cine-rom" aria-hidden="true"><b>IV</b></span><span data-t="e_compartir">Para compartir</span></p>
+          <h3 class="cine-tit" data-t="f_compartir">Platos al centro, <em>manos a la mesa.</em></h3>
+          <p class="cine-cuerpo" data-t="b_compartir">Raciones generosas para el centro de la mesa. Se pide, se reparte y se vuelve a pedir.</p>
+          <ul class="cine-datos" data-datos="d_compartir"></ul>
+        </div>
+      </li>
+      <li class="cine-escena" id="escena-salud">
+        <figure class="cine-foto"><picture><source media="(max-width: 760px)" srcset="assets/img/escenas/cine-salud-movil.webp" width="540" height="960"><img src="assets/img/escenas/cine-salud.webp" width="1600" height="900" alt="Dos amigas brindan con vino blanco junto a una pared de azulejos." data-t-attr="alt:alt_salud" loading="lazy" decoding="async" style="object-position:55% 50%"></picture></figure>
+        <div class="cine-texto">
+          <p class="cine-num"><span class="cine-rom" aria-hidden="true"><b>V</b></span><span data-t="e_salud">Salud</span></p>
+          <h3 class="cine-tit" data-t="f_salud">Hay brindis que <em>se reservan.</em></h3>
+          <p class="cine-cuerpo" data-t="b_salud">Vinos de la tierra, cañas bien tiradas y cócteles de la casa. El brindis lo pones tú.</p>
+          <ul class="cine-datos" data-datos="d_salud"></ul>
+        </div>
+      </li>
+      <li class="cine-escena" id="escena-noche">
+        <figure class="cine-foto"><picture><source media="(max-width: 760px)" srcset="assets/img/escenas/cine-noche-movil.webp" width="540" height="960"><img src="assets/img/escenas/cine-noche.webp" width="1600" height="900" alt="Dos amigas se despiden riendo al final de la noche." data-t-attr="alt:alt_noche" loading="lazy" decoding="async"></picture></figure>
+        <div class="cine-texto">
+          <p class="cine-num"><span class="cine-rom" aria-hidden="true"><b>VI</b></span><span data-t="e_noche">La noche</span></p>
+          <h3 class="cine-tit" data-t="f_noche">Reserva <em>tu mesa.</em></h3>
+          <p class="cine-cuerpo" data-t="b_noche">Cafés de sobremesa, una última copa y ganas de volver. Elige día y hora: tu mesa te espera.</p>
+          <ul class="cine-datos" data-datos="d_noche"></ul>
+          <div class="cine-cta">
+            <a class="btn claro" href="#reservas"><span data-t="reservar_mesa">Reservar mesa</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+            <a class="btn secundario" href="#carta"><span data-t="ver_carta">Ver la carta</span></a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- III · LA CARTA (js/modulos/carta.js): filtros, rueda de tapas, plato del día, Sorpréndeme,
+       barra curva de vinos y cócteles y la carta completa. Los datos están en config/carta.js. -->
+  <section id="carta" class="carta" aria-labelledby="carta-t">
+    <header class="carta-cab wrap">
+      <div><p class="kicker" data-t="carta_kick">La carta</p><h2 class="h1" id="carta-t" style="margin-top:18px" data-t="carta_tit">Para picar, <em>compartir y repetir.</em></h2></div>
+      <p class="lead" data-t="carta_lead">Tapas para el centro de la mesa, brasa de encina y vinos de la tierra. Gira la rueda, filtra por alérgenos o deja que te sorprendamos.</p>
+    </header>
+    <div id="carta-app"></div>
+    <noscript><p class="wrap">La carta interactiva necesita JavaScript. Si lo prefieres, llámanos al +34 960 000 000 y te la contamos.</p></noscript>
+  </section>
+
+  <!-- GALERÍA (js/modulos/galeria.js + visor.js): mosaico editorial que se abre a pantalla completa, con gestos.
+       Fotogramas del vídeo de origen preparados con herramientas/preparar-galeria.mjs. -->
+  <section id="galeria" class="galeria" aria-labelledby="galeria-t">
+    <header class="reservas-cab wrap">
+      <div><p class="kicker" data-t="ga_kick">Galería</p><h2 class="h1" id="galeria-t" style="margin-top:18px" data-t="ga_tit">Mesa, brasa y <em>buena luz.</em></h2></div>
+      <p class="lead" data-t="ga_lead">Momentos de una noche cualquiera en Brasa Azul.</p>
+    </header>
+    <div id="galeria-app" class="wrap"></div>
+  </section>
+
+  <!-- EQUIPO E HISTORIA (js/modulos/historia.js): la casa, la chef (ilustración), su firma y la línea del tiempo.
+       Historia y personas FICTICIAS, identificadas como demostración. -->
+  <section id="historia" class="historia" aria-labelledby="historia-t">
+    <header class="reservas-cab wrap">
+      <div><p class="kicker" data-t="hi_kick">Nuestra historia</p><h2 class="h1" id="historia-t" style="margin-top:18px" data-t="hi_tit">Tres generaciones <em>alrededor de la brasa.</em></h2></div>
+      <p class="lead" data-t="hi_lead">De bodega de barrio a tasca con brasa de encina.</p>
+    </header>
+    <div id="historia-app" class="wrap"></div>
+  </section>
+
+  <!-- EXPERIENCIAS Y MOMENTOS (js/modulos/experiencias.js): cada tarjeta abre la reserva preparada o un formulario -->
+  <section id="experiencias" class="experiencias" aria-labelledby="experiencias-t">
+    <header class="reservas-cab wrap">
+      <div><p class="kicker" data-t="ex_kick">Experiencias</p><h2 class="h1" id="experiencias-t" style="margin-top:18px" data-t="ex_tit">Cada ocasión, <em>su mesa.</em></h2></div>
+      <p class="lead" data-t="ex_lead">Del menú del mediodía a la cena de empresa.</p>
+    </header>
+    <div id="experiencias-app" class="wrap"></div>
+  </section>
+
+  <!-- TARJETA REGALO (js/modulos/regalo.js): importe, tres diseños de azulejo, mensaje, tarjeta animada y descarga.
+       Sin cobros: es una demostración. -->
+  <section id="regalo" class="regalo" aria-labelledby="regalo-t">
+    <header class="reservas-cab wrap">
+      <div><p class="kicker" data-t="rg_kick">Tarjeta regalo</p><h2 class="h1" id="regalo-t" style="margin-top:18px" data-t="rg_tit">Regala una <em>sobremesa.</em></h2></div>
+      <p class="lead" data-t="rg_lead">Elige el importe y el azulejo, escribe tu mensaje y descárgala al momento.</p>
+    </header>
+    <div id="regalo-app" class="wrap"></div>
+  </section>
+
+  <!-- RESEÑAS (js/modulos/resenas.js): valoración media, desglose, palabras destacadas, filtros y reseñas
+       que avanzan solas (con pausa). Todas son DE EJEMPLO (config/resenas.js); el dueño las responde desde #panel. -->
+  <section id="resenas" class="resenas" aria-labelledby="resenas-t">
+    <header class="reservas-cab wrap">
+      <div><p class="kicker" data-t="re_kick">Reseñas</p><h2 class="h1" id="resenas-t" style="margin-top:18px" data-t="re_tit">Lo que se cuenta <em>en la sobremesa.</em></h2></div>
+      <p class="lead" data-t="re_lead">Opiniones de quienes ya se han sentado a nuestra mesa.</p>
+    </header>
+    <div id="resenas-app" class="wrap"></div>
+    <noscript><p class="wrap">Las reseñas necesitan JavaScript. Valoración media de ejemplo: 4,7 de 5.</p></noscript>
+  </section>
+
+  <!-- IV · RESERVAS (js/modulos/reservas.js): plano de mesas, formulario, confirmación, lista de espera y
+       mensajes automáticos. Todo simulado: los datos se quedan en el navegador. Configuración en config/reservas.js. -->
+  <section id="reservas" class="reservas" aria-labelledby="reservas-t">
+    <header class="reservas-cab wrap">
+      <div><p class="kicker" data-t="rs_kick">Reservas</p><h2 class="h1" id="reservas-t" style="margin-top:18px" data-t="rs_tit">Reserva <em>tu mesa.</em></h2></div>
+      <p class="lead" data-t="rs_lead">Elige día y hora, escoge tu mesa en el plano y recibe la confirmación al momento.</p>
+    </header>
+    <div id="reservas-app" class="wrap"></div>
+    <noscript><p class="wrap">Para reservar sin JavaScript, llámanos al +34 960 000 000 (número de ejemplo).</p></noscript>
+  </section>
+
+  <!-- V · CÓMO LLEGAR (js/modulos/ubicacion.js): mapa ilustrado, horario, contacto de demostración y preguntas -->
+  <section id="ubicacion" class="ubicacion" aria-labelledby="ubicacion-t">
+    <header class="reservas-cab wrap">
+      <div><p class="kicker" data-t="ub_kick">Cómo llegar</p><h2 class="h1" id="ubicacion-t" style="margin-top:18px" data-t="ub_tit">En pleno <em>Carmen.</em></h2></div>
+      <p class="lead" data-t="ub_lead">A dos calles del jardín del río, en una calle tranquila del centro histórico.</p>
+    </header>
+    <div id="ubicacion-app" class="wrap"></div>
+  </section>
+</main>
+
+<footer id="pie" class="pie"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="js/app.js?v=202611241732"></script>
+</body>
+</html>

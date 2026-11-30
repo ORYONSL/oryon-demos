@@ -1,0 +1,222 @@
+{
+  "_nota": "Planos del vídeo del cliente que forman cada escena de la película. Lo lee herramientas/preparar-cine.mjs. 'a' y 'b' son segundos del vídeo; 'foco' es dónde está lo importante en horizontal (0 = izquierda, 1 = derecha) al principio y al final del plano: sirve para recortar la versión vertical del móvil. «foto» es el plano del que sale la foto de la escena para el modo sin vídeo. «lento» = cuántas veces más despacio va el bucle de la escena; «bucle.fundido» = segundos del fundido que une el final con el principio. Los planos de este ejemplo son los de la demo Brasa Azul: hay que cambiarlos por los del vídeo del cliente.",
+  "origen": "origen/video-del-cliente.mp4",
+  "fundido": 0.28,
+  "bucle": {
+    "fundido": 0.8
+  },
+  "objetivo": {
+    "luz": 122,
+    "saturacion": 14,
+    "u": 118,
+    "v": 137
+  },
+  "escenas": [
+    {
+      "id": "llegada",
+      "planos": [
+        {
+          "n": "07",
+          "a": 9.56,
+          "b": 10.88,
+          "foco": [
+            0.2,
+            0.3
+          ],
+          "que": "Dos amigas entran por la puerta"
+        }
+      ],
+      "foto": "07",
+      "lento": 3,
+      "fundidoBucle": 0.6
+    },
+    {
+      "id": "sala",
+      "planos": [
+        {
+          "n": "01",
+          "a": 0,
+          "b": 2.12,
+          "foco": [
+            0.52,
+            0.52
+          ],
+          "que": "La sala tras una planta: mimbre, madera y barra de azulejo"
+        },
+        {
+          "n": "04",
+          "a": 5.8,
+          "b": 7,
+          "foco": [
+            0.55,
+            0.55
+          ],
+          "que": "La sala desde arriba"
+        },
+        {
+          "n": "22",
+          "a": 28.3,
+          "b": 28.86,
+          "foco": [
+            0.5,
+            0.58
+          ],
+          "que": "Una pareja de sobremesa"
+        }
+      ],
+      "foto": "01",
+      "lento": 2
+    },
+    {
+      "id": "cocina",
+      "luz": 108,
+      "planos": [
+        {
+          "n": "13",
+          "a": 18.16,
+          "b": 19.46,
+          "foco": [
+            0.56,
+            0.56
+          ],
+          "que": "Manos que amasan"
+        },
+        {
+          "n": "14",
+          "a": 19.48,
+          "b": 20.46,
+          "foco": [
+            0.6,
+            0.6
+          ],
+          "que": "La masa sobre la harina"
+        },
+        {
+          "n": "19",
+          "a": 23.4,
+          "b": 24.98,
+          "foco": [
+            0.5,
+            0.5
+          ],
+          "que": "El pan en el horno"
+        },
+        {
+          "n": "20",
+          "a": 25,
+          "b": 26.3,
+          "foco": [
+            0.44,
+            0.42
+          ],
+          "que": "El cocinero lanza la masa"
+        }
+      ],
+      "foto": "19",
+      "lento": 2
+    },
+    {
+      "id": "compartir",
+      "planos": [
+        {
+          "n": "24",
+          "a": 30,
+          "b": 31.18,
+          "foco": [
+            0.36,
+            0.5
+          ],
+          "que": "Una familia comparte la mesa"
+        },
+        {
+          "n": "27",
+          "a": 34.4,
+          "b": 35.5,
+          "foco": [
+            0.6,
+            0.62
+          ],
+          "que": "Una porción sale de la bandeja"
+        },
+        {
+          "n": "28",
+          "a": 35.52,
+          "b": 36.62,
+          "foco": [
+            0.66,
+            0.66
+          ],
+          "que": "Un niño prueba el postre"
+        }
+      ],
+      "foto": "24",
+      "lento": 2.5
+    },
+    {
+      "id": "salud",
+      "planos": [
+        {
+          "n": "05",
+          "a": 7.36,
+          "b": 8.46,
+          "foco": [
+            0.45,
+            0.45
+          ],
+          "que": "Una caña recién tirada"
+        },
+        {
+          "n": "11",
+          "a": 14.48,
+          "b": 16.58,
+          "foco": [
+            0.55,
+            0.55
+          ],
+          "que": "El brindis"
+        },
+        {
+          "n": "12",
+          "a": 16.6,
+          "b": 18.14,
+          "foco": [
+            0.72,
+            0.72
+          ],
+          "que": "Un sorbo de vino blanco"
+        }
+      ],
+      "foto": "11",
+      "lento": 2
+    },
+    {
+      "id": "noche",
+      "luz": 112,
+      "noche": true,
+      "planos": [
+        {
+          "n": "31",
+          "a": 40.28,
+          "b": 41.82,
+          "foco": [
+            0.24,
+            0.24
+          ],
+          "que": "El café de la sobremesa"
+        },
+        {
+          "n": "35",
+          "a": 50.6,
+          "b": 52.3,
+          "foco": [
+            0.5,
+            0.5
+          ],
+          "que": "Las amigas se despiden riendo"
+        }
+      ],
+      "foto": "35",
+      "lento": 2.5
+    }
+  ]
+}

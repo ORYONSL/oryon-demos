@@ -1,0 +1,61 @@
+/* ============================================================================
+   TROPICAL · variables de marca (piel «Tropical» del motor de plantillas ORYON)
+   Los nombres dicen la FUNCIÓN del color (fondo, tinta, acento…), no el color: así el mismo
+   motor sirve para cualquier piel. Contrastes comprobados (AA):
+     selva sobre arena 9,9 · hoja-osc sobre arena 6,1 · papaya-tinta sobre arena 5,2 · lima sobre selva 7,1
+     papaya: solo en botones grandes (texto selva ≥ 18,7 px negrita: 4,0). Lo pequeño sobre naranja usa --papaya-clara (4,7).
+   ============================================================================ */
+:root {
+  /* Paleta Tropical */
+  --selva: #0F3D2E;
+  --selva-2: #14513C;
+  --hoja: #2F7D4F;
+  --hoja-osc: #24603D;
+  --lima: #A7D36F;
+  --arena: #F6E7C1;
+  --crema: #FBF5E6;
+  --papaya: #F26B3A;
+  --papaya-tinta: #A93B14;
+  --papaya-clara: #F5824F;      /* el fondo naranja de lo pequeño (botones y sellos): con texto selva da 4,7 */
+  --coral: #F8A07E;
+
+  /* Funciones (lo que usan los componentes) */
+  --fondo: var(--crema);
+  --superficie: #FFFFFF;
+  --superficie-2: var(--arena);
+  --tinta: var(--selva);
+  --tinta-2: var(--hoja-osc);
+  --tinta-3: #506B5B;           /* notas pequeñas: 4,8 sobre arena (antes #5E7A69 se quedaba en 3,8) */
+  --acento: var(--papaya);
+  --acento-tinta: var(--papaya-tinta);
+  --sobre-acento: var(--selva);
+  --linea: rgba(15, 61, 46, .14);
+  --linea-f: rgba(15, 61, 46, .28);
+  --oscuro: var(--selva);
+  --sobre-oscuro: var(--arena);
+  --brillo-oscuro: var(--lima);
+
+  /* Tipografías */
+  --f-tit: 'Fraunces', Georgia, serif;
+  --f-txt: 'Outfit', system-ui, sans-serif;
+  --t-xs: 12px;
+  --t-s: clamp(18px, 1.5vw, 22px);
+  --t-h2: clamp(36px, 5vw, 72px);
+  --t-h1: clamp(52px, 8vw, 128px);
+
+  /* Forma */
+  --r-s: 10px;
+  --r-m: 18px;
+  --r-l: 28px;
+  --r-hoja: 999px 999px 999px 8px;      /* esquina «hoja»: tres redondas y una casi recta */
+  --sombra-1: 0 1px 0 rgba(15, 61, 46, .05), 0 18px 40px -22px rgba(15, 61, 46, .35);
+  --sombra-2: 0 30px 70px -30px rgba(15, 61, 46, .55);
+  --g: clamp(20px, 5vw, 72px);
+
+  /* Movimiento: brisa (lento y suave), brotar (sale desde abajo con un pequeño rebote) */
+  --e-sal: cubic-bezier(.2, .8, .2, 1);
+  --e-brotar: cubic-bezier(.34, 1.36, .5, 1);
+  --brisa: 7s;
+  --vh: 100vh;
+}
+@supports (height: 100svh) { :root { --vh: 100svh; } }

@@ -1,0 +1,177 @@
+/* ============================================================================
+   SUITE · portada (la melena al viento), la experiencia (las hebras), servicios y panel «Más información»
+   ============================================================================ */
+
+/* ---------- PORTADA ----------
+   La portada mide 1,7 pantallas y su contenido se queda quieto (sticky) mientras bajas: en ese tramo la foto se
+   convierte en el ARCO del espejo del salón, aparecen el marco dorado y las letras SUITE, y la melena se desliza.
+   --p (0 → 1) lo pone js/modulos/portada.js leyendo el scroll: la página nunca se frena ni se secuestra.
+   La melena se mueve SOLA siempre (cabello.js); el scroll solo añade la transformación. */
+.portada { position: relative; height: calc(var(--vh) * 1.7); background: var(--burdeos-2); color: var(--crema); --p: 0;
+  --arriba: 15vh; --abajo: 7vh; --lado: 31vw; }
+.portada-fija { position: sticky; top: 0; height: var(--vh); min-height: 560px; overflow: hidden; isolation: isolate; }
+
+/* Las letras gigantes y el marco dorado esperan detrás: se ven cuando la foto se recoge en el arco */
+.portada-letras { position: absolute; left: 50%; top: 54%; margin: 0; font: 400 clamp(120px, 27vw, 470px)/.8 var(--f-tit); letter-spacing: .06em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(212, 167, 71, .6); pointer-events: none; user-select: none;
+  opacity: clamp(0, calc(var(--p) * 1.6 - .2), 1); transform: translate(-50%, calc(-50% + (1 - var(--p)) * 9vh)) scale(calc(1.18 - var(--p) * .18)); }
+.portada-marco { position: absolute; top: calc(var(--arriba) - 18px); bottom: calc(var(--abajo) - 18px); left: calc(var(--lado) - 18px); right: calc(var(--lado) - 18px); border: 1px solid rgba(212, 167, 71, .75); border-radius: 999px 999px 30px 30px; pointer-events: none;
+  opacity: clamp(0, calc((var(--p) - .55) * 2.6), 1); transform: scale(calc(1.06 - .06 * clamp(0, calc((var(--p) - .55) * 2.2), 1))); }
+.portada-marco::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(212, 167, 71, .35); border-radius: inherit; }
+
+/* La ventana: a pantalla completa → arco (recorte con esquinas que crecen hasta medio círculo) */
+.portada-ventana { position: absolute; inset: 0; z-index: 1;
+  clip-path: inset(calc(var(--p) * var(--arriba)) calc(var(--p) * var(--lado)) calc(var(--p) * var(--abajo)) round calc(var(--p) * 50vw) calc(var(--p) * 50vw) calc(var(--p) * 26px) calc(var(--p) * 26px)); }
+.portada-media { position: absolute; inset: 0; }
+.portada-zoom { position: absolute; inset: 0; overflow: hidden; transform: scale(calc(1 - var(--p) * .1)); }
+.js .portada-zoom { animation: entra-foto 2.8s var(--e-sal) backwards; }
+@keyframes entra-foto { from { transform: scale(1.14); filter: brightness(.45) saturate(.7); } to { transform: scale(1); filter: none; } }
+/* La foto quieta y el lienzo animado comparten encuadre: «cover», foco y zoom 1,04 (igual que cabello.js) */
+.portada-zoom img, .cabello-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.portada-zoom img { object-fit: cover; object-position: 50% 50%; transform: scale(1.04); transform-origin: 50% 50%; }
+.cabello-lienzo { opacity: 0; transition: opacity 1.2s ease; }
+.cabello.vivo .cabello-lienzo { opacity: 1; }
+/* Sin WebGL o en equipos lentos: la foto «respira» con un zoom lentísimo (solo CSS) */
+.cabello.ligero img { animation: respira 22s ease-in-out infinite alternate; }
+.cabello.ligero.parado img { animation-play-state: paused; }
+@keyframes respira { from { transform: scale(1.04); } to { transform: scale(1.1) translate3d(-1.2%, -.8%, 0); } }
+@media (max-width: 760px) { .portada-zoom img { object-position: 47% 50%; transform-origin: 47% 50%; } }
+
+/* Velo burdeos: arriba para el menú, abajo y a la izquierda para los textos; se aclara al formarse el arco */
+.portada-velo { position: absolute; inset: 0; pointer-events: none; opacity: calc(1 - var(--p) * .6);
+  background:
+    linear-gradient(180deg, rgba(92, 24, 48, .72) 0%, rgba(92, 24, 48, .3) 14%, rgba(92, 24, 48, 0) 26%),
+    linear-gradient(0deg, rgba(92, 24, 48, 1) 0%, rgba(92, 24, 48, .82) 20%, rgba(92, 24, 48, .3) 46%, rgba(92, 24, 48, 0) 64%),
+    linear-gradient(90deg, rgba(92, 24, 48, .55) 0%, rgba(92, 24, 48, 0) 52%); }
+
+.portada-in { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; justify-items: start; gap: 24px; padding: 0 var(--g) clamp(120px, 17vh, 170px);
+  opacity: clamp(0, calc(1 - var(--p) * 2.6), 1); transform: translate3d(0, calc(var(--p) * -14vh), 0); }
+.portada .kicker { color: var(--oro-claro); }
+.portada-tit { font-size: var(--t-h1); line-height: .92; letter-spacing: -.035em; color: var(--crema); text-shadow: 0 2px 30px rgba(60, 12, 30, .35); }
+.portada-tit em { display: block; padding-left: .9em; color: var(--empolvado); }
+.portada-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 56px; margin-top: 10px; }
+.portada-txt { max-width: 34ch; font-size: 18px; font-weight: 300; line-height: 1.6; color: rgba(255, 244, 233, .92); }
+.portada-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; }
+
+/* Entrada (solo CSS: no espera al código). El título entra palabra a palabra (partir.js). */
+.js .entra { animation: entra 1.5s var(--e-sal) both; animation-delay: calc(.5s + var(--ei, 0s)); }
+.portada-in .entra:nth-child(3) { --ei: .55s; }
+@keyframes entra { from { opacity: 0; transform: translateY(46px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.portada-tit { --pd: .55s; }
+
+/* «Descubre Suite»: un hilo dorado que baja (abajo, en el centro). «backwards»: así se puede ir al bajar */
+.bajar { position: absolute; left: 50%; bottom: 26px; z-index: 2; display: grid; justify-items: center; gap: 12px; transform: translateX(-50%); font-size: 11px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; text-decoration: none; color: rgba(255, 244, 233, .85); opacity: clamp(0, calc(1 - var(--p) * 5), 1); }
+.js .bajar { animation: entra 1.4s var(--e-sal) 1.4s backwards; }
+.bajar-hilo { position: relative; width: 1px; height: 54px; overflow: hidden; background: rgba(255, 244, 233, .22); order: 2; }
+.bajar-hilo::after { content: ""; position: absolute; left: 0; top: -45%; width: 1px; height: 45%; background: linear-gradient(transparent, var(--oro-claro)); animation: hilo 2.4s var(--e-seda) infinite; }
+@keyframes hilo { to { top: 100%; } }
+
+/* Pausar el movimiento (abajo a la derecha; se queda mientras la melena se ve) */
+.pausa { position: absolute; right: var(--g); bottom: 30px; z-index: 3; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 999px; background: rgba(92, 24, 48, .45); color: var(--crema); box-shadow: inset 0 0 0 1px rgba(255, 244, 233, .35); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .3s; }
+.pausa:hover { background: rgba(92, 24, 48, .7); }
+.pausa[hidden] { display: none; }
+.pausa svg { width: 16px; height: 16px; flex: none; }
+.pausa .ico-play, .pausa.pausado .ico-pausa { display: none; }
+.pausa.pausado .ico-play { display: block; }
+
+@media (max-width: 760px) {
+  .portada { --arriba: 13vh; --abajo: 9vh; --lado: 9vw; }
+  .portada-fija { min-height: 540px; }
+  .portada-letras { top: 50%; font-size: 33vw; -webkit-text-stroke-width: .8px; }
+  .portada-in { gap: 18px; padding-bottom: 116px; }
+  .portada-tit { font-size: clamp(44px, 12.6vw, 72px); }
+  .portada-tit em { padding-left: .3em; }
+  .portada-txt { font-size: 17px; }
+  .portada-acciones { gap: 10px 26px; }
+  .portada .btn-rosa { height: 56px; padding: 0 30px; }
+  .bajar { left: var(--g); transform: none; justify-items: start; bottom: 22px; }
+  .bajar-hilo { display: none; }
+  .pausa { width: 44px; height: 44px; padding: 0; justify-content: center; bottom: 14px; }
+  .pausa span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-height: 640px) and (min-width: 761px) { .portada-tit { font-size: clamp(48px, 11vh, 96px); } .bajar-hilo { display: none; } }
+/* Con «reducir movimiento»: portada normal de una pantalla, sin transformación */
+@media (prefers-reduced-motion: reduce) { .portada { height: auto; } .portada-fija { position: relative; } .portada-letras, .portada-marco { display: none; } }
+
+/* ---------- LA EXPERIENCIA: la melena se convierte en hebras ----------
+   Las hebras (js/modulos/hebras.js) se dibujan al aparecer y luego ondean solas; el ratón las aparta.
+   Cruzan la sección y se hunden bajo el arco crema de «Tratamientos». */
+.hebras { position: relative; z-index: 1; padding: clamp(110px, 15vh, 180px) var(--g) clamp(330px, 44vh, 470px); background: linear-gradient(180deg, var(--burdeos-2) 0%, var(--burdeos) 62%, #86294A 100%); color: var(--crema); overflow: hidden; }
+.hebras-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hebras-svg path { fill: none; stroke-linecap: round; }
+.js .hebras-svg .hebra { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 3.2s var(--e-seda) var(--hd, 0s); }
+.hebras.visto .hebras-svg .hebra { stroke-dashoffset: 0; }
+.hebras-in { position: relative; max-width: 1000px; margin: 0 auto; text-align: center; display: grid; justify-items: center; gap: 26px; }
+.hebras .kicker { color: var(--dorado); }
+.hebras .kicker::after { content: ""; width: 34px; height: 1px; background: currentColor; flex: none; }
+.hebras-tit { font-size: var(--t-h2); }
+.hebras-tit em { color: var(--empolvado); }
+.hebras-txt { max-width: 44ch; font-size: 19px; font-weight: 300; color: rgba(255, 244, 233, .88); }
+.hebras-in .rv:nth-child(3) { --rd: .3s; }
+
+/* ---------- SERVICIOS: un arco crema (como el espejo del salón) que se come las hebras ---------- */
+.tratamientos { position: relative; z-index: 2; margin-top: calc(-1 * clamp(150px, 17vw, 260px)); padding: clamp(120px, 13vw, 190px) var(--g) clamp(100px, 10vw, 160px); background: var(--crema); border-radius: 50% 50% 0 0 / clamp(110px, 14vw, 240px) clamp(110px, 14vw, 240px) 0 0; }
+.trat-cab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 26px 60px; max-width: 1280px; margin: 0 auto; }
+.trat-cab .kicker { grid-column: 1 / -1; }
+.trat-tit { font-size: var(--t-h2); }
+.trat-txt { max-width: 36ch; font-size: 19px; font-weight: 300; color: var(--tinta-2); padding-bottom: 10px; }
+.trat-lista { max-width: 1280px; margin: clamp(56px, 7vw, 96px) auto 0; }
+.trat { position: relative; isolation: isolate; display: grid; grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1fr) clamp(170px, 17vw, 240px); align-items: center; gap: 30px; margin: 0 -22px; padding: 26px 22px; cursor: pointer; }
+/* Líneas que se dibujan al aparecer y fondo rosa que sube al pasar el ratón */
+.trat::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 1px; background: var(--linea-f); transform-origin: 0 50%; }
+.trat:last-child::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 0; height: 1px; background: var(--linea-f); }
+.trat-fondo { position: absolute; inset: 0; z-index: -1; border-radius: var(--r-m); background: var(--superficie-2); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .7s var(--e-sal); }
+.trat:hover .trat-fondo, .trat:focus-within .trat-fondo { transform: none; }
+.js .trat::before { transform: scaleX(0); transition: transform 1.4s var(--e-seda) var(--rd, 0s); }
+.js .trat.visto::before { transform: none; }
+.trat-n { align-self: start; padding-top: 14px; font: 400 19px var(--f-tit); letter-spacing: .04em; color: var(--oro-tinta); }
+.trat-nombre { font: 400 clamp(44px, 6vw, 96px)/1 var(--f-tit); letter-spacing: -.03em; transition: transform .8s var(--e-sal), color .5s; }
+.trat-cuerpo { display: grid; justify-items: start; gap: 14px; }
+.trat-desc { max-width: 30ch; font-size: 17px; color: var(--tinta-2); }
+.trat-mas { display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; border: 0; background: none; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--burdeos); cursor: pointer; }
+.trat-mas i { position: relative; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--linea-f); transition: transform .6s var(--e-sal), background-color .4s, box-shadow .4s; }
+.trat-mas i::before, .trat-mas i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; margin: -.75px 0 0 -5.5px; background: currentColor; }
+.trat-mas i::after { transform: rotate(90deg); }
+.trat:hover .trat-mas i { transform: rotate(90deg); background: var(--burdeos); color: var(--crema); box-shadow: none; }
+.trat-foto { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 50% 50% 14px 14px / 44% 44% 14px 14px; background: var(--superficie-2); box-shadow: var(--sombra-1); }
+.trat-foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.2s var(--e-sal); }
+.js .trat .trat-foto { clip-path: inset(100% 0 0 0); transition: clip-path 1.5s var(--e-seda) calc(var(--rd, 0s) + .2s); }
+.js .trat .trat-foto img { transform: scale(1.3); transition: transform 2s var(--e-sal) calc(var(--rd, 0s) + .2s); }
+.js .trat.visto .trat-foto { clip-path: inset(0 0 0 0); }
+.js .trat.visto .trat-foto img { transform: scale(1.02); }
+.trat:hover .trat-nombre { transform: translateX(16px); color: var(--rosa-tinta); font-style: italic; }
+.js .trat.visto:hover .trat-foto img, .trat:hover .trat-foto img { transform: scale(1.12); transition-delay: 0s; }
+.trat-pronto { max-width: 1280px; margin: 40px auto 0; font-size: 15px; color: var(--tinta-3); }
+
+@media (max-width: 860px) {
+  .trat-cab { grid-template-columns: 1fr; }
+  .trat { grid-template-columns: 30px minmax(0, 1fr) 112px; grid-template-areas: "n nombre foto" "n cuerpo foto"; gap: 8px 16px; margin: 0 -12px; padding: 22px 12px; }
+  .trat::before, .trat:last-child::after { left: 12px; right: 12px; }
+  .trat-n { grid-area: n; padding-top: 8px; font-size: 15px; }
+  .trat-nombre { grid-area: nombre; font-size: clamp(36px, 10vw, 54px); align-self: end; }
+  .trat-cuerpo { grid-area: cuerpo; align-self: start; gap: 8px; }
+  .trat-desc { font-size: 15px; }
+  .trat-mas { gap: 9px; font-size: 11px; letter-spacing: .12em; white-space: nowrap; }
+  .trat-mas i { width: 26px; height: 26px; }
+  .trat-foto { grid-area: foto; align-self: center; }
+  .trat:hover .trat-nombre { transform: none; }
+}
+
+/* ---------- PANEL «MÁS INFORMACIÓN» (un <dialog>: el foco se queda dentro y Escape lo cierra) ---------- */
+.panel { position: fixed; inset: 0 0 0 auto; width: min(620px, 100%); height: 100%; max-width: none; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--crema); color: var(--tinta); overflow: auto; overscroll-behavior: contain; box-shadow: -30px 0 80px -30px rgba(60, 12, 30, .5); }
+.panel::backdrop { background: rgba(60, 12, 30, .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.panel[open] { animation: panel-entra .9s var(--e-sal); }
+.panel[open]::backdrop { animation: velo-entra .6s ease; }
+@keyframes panel-entra { from { transform: translateX(100%); } }
+@keyframes velo-entra { from { opacity: 0; } }
+.panel-in { position: relative; display: grid; align-content: start; gap: 34px; min-height: 100%; padding: clamp(24px, 4vw, 44px); }
+.panel-cerrar { position: absolute; top: 18px; right: 18px; z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--crema); color: var(--burdeos); box-shadow: inset 0 0 0 1px var(--linea-f), var(--sombra-1); cursor: pointer; transition: transform .5s var(--e-sal); }
+.panel-cerrar:hover { transform: rotate(90deg); }
+.panel-cerrar svg { width: 22px; height: 22px; }
+.panel-foto { aspect-ratio: 16 / 11; overflow: hidden; border-radius: 999px 999px 18px 18px / 70% 70% 18px 18px; background: var(--superficie-2); }
+.panel-foto img { width: 100%; height: 100%; object-fit: cover; }
+.panel[open] .panel-foto img { animation: panel-foto 1.6s var(--e-sal); }
+@keyframes panel-foto { from { transform: scale(1.25); } }
+.panel-txt { display: grid; justify-items: start; gap: 22px; padding: 0 clamp(0px, 2vw, 16px) 20px; }
+.panel-tit { font-size: clamp(52px, 8vw, 92px); }
+.panel-largo { font-size: 19px; font-weight: 300; line-height: 1.65; color: var(--tinta-2); max-width: 40ch; }
+.panel-nota { font-size: 14px; color: var(--tinta-3); padding: 14px 18px; border-radius: var(--r-s); background: var(--superficie-2); }

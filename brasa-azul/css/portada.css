@@ -1,0 +1,82 @@
+/* ============================================================================
+   PORTADA · «la puerta del restaurante» + secciones en obra + pie
+   ============================================================================ */
+
+/* ---------- Entrada (intro) ---------- */
+/* Solo con JavaScript. Si algo fallara, se quita sola a los 6 s para no tapar la web (el JS anula este seguro). */
+#intro { display: none; }
+.js #intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--cal); animation: intro-seguro .4s 6s forwards; }
+@keyframes intro-seguro { to { opacity: 0; visibility: hidden; } }
+#intro .intro-emb { width: min(132px, 30vw); aspect-ratio: 1; }
+#intro .intro-estatico { width: min(132px, 30vw); height: auto; }   /* el logotipo, visible desde el primer instante (antes de que llegue el JS) */
+#intro .intro-emb svg { width: 100%; height: 100%; overflow: visible; }
+#intro .tr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+#intro .rl { opacity: 0; }
+#intro .intro-saltar { position: absolute; right: var(--g); bottom: 26px; border: 0; background: none; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-3); padding: 10px; }
+#intro .intro-saltar:hover { color: var(--cobalto); }
+
+/* ---------- Portada ---------- */
+.portada { position: relative; height: 230vh; }
+.escenario { --arco-h: min(54vh, 600px); --arco-w: calc(var(--arco-h) * .68); --cy: 51%; position: sticky; top: 0; height: var(--vh); overflow: hidden; }
+.luz { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(34% 44% at 50% var(--cy), rgba(184, 138, 90, .26), transparent 72%), radial-gradient(70% 60% at 50% 110%, rgba(14, 35, 64, .07), transparent 70%); }
+.arco { position: absolute; left: 50%; top: var(--cy); z-index: 2; width: var(--arco-w); height: var(--arco-h); padding: 13px; border-radius: 999px 999px 4px 4px; background: var(--patron-brasa) center top / 38px; box-shadow: 0 40px 90px -34px rgba(14, 35, 64, .6), 0 0 0 1px rgba(14, 35, 64, .16); transform: translate(-50%, -50%); transform-origin: 50% 50%; will-change: transform; }
+.vano { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 999px 999px 2px 2px; background: var(--cobalto); }
+.vano::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 3px var(--cal), inset 0 50px 70px -50px rgba(0, 0, 0, .45); }
+.vano img { position: absolute; left: 50%; top: 50%; width: 100vw; height: var(--vh); max-width: none; object-fit: cover; object-position: 50% 50%; transform: translate(-50%, -50%) scale(1.06); will-change: transform; }
+.umbral { position: absolute; left: 50%; top: calc(var(--cy) + var(--arco-h) / 2 - 2px); z-index: 1; width: calc(var(--arco-w) + 56px); height: 14px; transform: translateX(-50%); background: var(--patron-terracota) center / 14px; border-radius: 2px; box-shadow: 0 14px 22px -12px rgba(14, 35, 64, .45); }
+.palabras { position: absolute; left: 0; right: 0; top: var(--cy); z-index: 3; display: flex; justify-content: center; align-items: center; gap: calc(var(--arco-w) + 5vw); transform: translateY(-50%); pointer-events: none; }
+.pal { display: block; font-family: var(--f-tit); font-weight: 380; font-size: clamp(58px, 9.2vw, 178px); line-height: .9; letter-spacing: -.025em; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; will-change: transform; white-space: nowrap; }
+.pal.izq { color: var(--terracota); }
+.pal.der { color: var(--azulejo); font-style: italic; }
+.pal .l { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .08em .01em .04em; margin-bottom: -.04em; }
+.pal .l > span { display: inline-block; }
+.p-kicker { position: absolute; left: 0; right: 0; top: calc(var(--cy) - var(--arco-h) / 2 - 54px); z-index: 3; display: flex; justify-content: center; }
+.bajo { position: absolute; left: 0; right: 0; top: calc(var(--cy) + var(--arco-h) / 2 + 34px); z-index: 3; display: grid; justify-items: center; gap: 18px; padding: 0 var(--g); text-align: center; }
+.lema { font-family: var(--f-tit); font-size: clamp(17px, 1.45vw, 22px); line-height: 1.35; color: var(--tinta-2); font-variation-settings: "SOFT" 100, "opsz" 24; }
+.lema em { font-style: italic; color: var(--terracota-o); }
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pie-portada { position: absolute; left: var(--g); right: var(--g); bottom: 24px; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
+.atardecer { display: flex; align-items: center; gap: 10px; }
+.atardecer .ico { width: 18px; height: 18px; color: var(--terracota); }
+.atardecer b { color: var(--terracota-o); font-weight: 700; }
+.bajar { display: flex; align-items: center; gap: 12px; }
+.bajar i { position: relative; width: 1px; height: 40px; overflow: hidden; background: var(--linea-f); }
+.bajar i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--cobalto); animation: gota 2.2s cubic-bezier(.6, 0, .3, 1) infinite; }
+.oscurece { position: absolute; inset: 0; z-index: 4; background: var(--cobalto); opacity: 0; pointer-events: none; }
+@media (max-width: 760px) {
+  .escenario { --arco-h: min(52svh, 470px); --arco-w: min(74vw, calc(var(--arco-h) * .7)); --cy: 49%; }
+  .arco { padding: 10px; background-size: 30px; }
+  .palabras { top: calc(var(--cy) - var(--arco-h) / 2 - 20px); transform: translateY(-100%); gap: .26em; }
+  .pal { font-size: 14.5vw; }
+  .p-kicker { top: calc(var(--cy) - var(--arco-h) / 2 - 20px - 14.5vw - 34px); }
+  .bajo { top: calc(var(--cy) + var(--arco-h) / 2 + 26px); gap: 14px; }
+  .lema { font-size: 16px; max-width: 30ch; }
+  .acciones .btn { height: 50px; padding: 0 20px; }
+  .pie-portada { justify-content: center; bottom: 18px; }
+  .bajar { display: none; }
+}
+@media (max-height: 640px) and (min-width: 761px) { .bajo .lema { display: none; } }
+
+/* ---------- Fondos oscuros ---------- */
+.oscuro { background: var(--cobalto); color: var(--cal); }
+
+/* ---------- Secciones que llegan en fases siguientes ---------- */
+.pendiente { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 30px 6vw; align-items: center; padding: 15vh var(--g); border-top: 1px solid var(--linea); scroll-margin-top: 80px; }
+.pendiente .lead { margin-top: 18px; }
+.pendiente .pared { width: min(320px, 40vw); border-radius: 18px; overflow: hidden; box-shadow: var(--sombra-1); }
+@media (max-width: 760px) { .pendiente { grid-template-columns: 1fr; } .pendiente .pared { width: 100%; } }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--crema); padding-bottom: 28px; }
+.pie .cenefa { --cols: 14; }
+.pie-in { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px 5vw; padding: 9vh var(--g) 6vh; }
+.pie-marca { display: grid; gap: 18px; align-content: start; }
+.pie-marca .marca .emb { width: 64px; height: 64px; }
+.pie-marca .marca b { font-size: 34px; }
+.pie h4 { font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-3); margin-bottom: 10px; }
+.pie p { font-size: 15px; color: var(--tinta-2); }
+.pie-abajo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 20px var(--g) 0; border-top: 1px solid var(--linea); font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--tinta-3); }
+.pie-abajo a { text-decoration: none; border-bottom: 1px solid var(--linea-f); }
+.pie-abajo a:hover { color: var(--azulejo); }
+.pie-enlaces { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+@media (max-width: 860px) { .pie-in { grid-template-columns: 1fr; } .pie .cenefa { --cols: 7; } .pie { padding-bottom: 96px; } }

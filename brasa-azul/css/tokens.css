@@ -1,0 +1,69 @@
+/* ============================================================================
+   TOKENS DE MARCA · Brasa Azul
+   Los colores reales llegan de config/negocio.js (js/nucleo/tema.js los aplica);
+   aquí van los mismos valores por si el JS tarda o falla.
+   ============================================================================ */
+:root {
+  /* Paleta */
+  --azulejo: #1F4E8C;      /* azul azulejo */
+  --cobalto: #0E2340;      /* cobalto profundo */
+  --crema: #F4EDE1;        /* crema */
+  --terracota: #C8643B;    /* terracota */
+  --madera: #B88A5A;       /* madera */
+  --cal: #FBF8F2;          /* blanco cal */
+  --terracota-o: #9C4E2E;  /* terracota oscura: botones con texto claro (contraste AA) */
+  --terracota-c: #F2B48F;  /* terracota clara: acentos sobre fondos oscuros */
+  --azulejo-c: #E4ECF6;    /* azul muy claro: fondos suaves */
+  --verde-abierto: #2F7D4E;
+
+  /* Datos y gráficas (reseñas y panel). Comprobados con la guía de visualización:
+     se distinguen entre sí también con daltonismo y contrastan con el fondo. */
+  --serie-1: #25569A;      /* azulejo de datos (la serie principal) */
+  --serie-2: #C8643B;      /* terracota */
+  --serie-3: #159488;      /* verde mar */
+  --serie-1-pista: #DCE5F1;/* pista de los medidores: el mismo azul, más claro */
+  --suave: #A9B6C8;        /* lo que acompaña (minigráficas, barras sin destacar) */
+  --rejilla: rgba(14, 35, 64, .08);
+  --eje: rgba(14, 35, 64, .26);
+  --bien: #0CA30C;         /* estados: bien, atención, aviso y grave (siempre con icono y texto) */
+  --atencion: #FAB219;
+  --aviso: #EC835A;
+  --grave: #D03B3B;
+  --sube: #0B6B1E;         /* texto de una mejora */
+  --baja: #B42318;         /* texto de un empeoramiento */
+
+  /* Texto y líneas */
+  --tinta: var(--cobalto);
+  --tinta-2: rgba(14, 35, 64, .74);
+  --tinta-3: rgba(14, 35, 64, .56);
+  --linea: rgba(14, 35, 64, .12);
+  --linea-f: rgba(14, 35, 64, .24);
+
+  /* Tipografía */
+  --f-tit: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --f-txt: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-mega: clamp(60px, 9.6vw, 184px);
+  --t-xl: clamp(44px, 6.2vw, 108px);
+  --t-l: clamp(32px, 3.9vw, 62px);
+  --t-m: clamp(23px, 2.2vw, 32px);
+  --t-s: clamp(18px, 1.45vw, 21px);
+  --t-base: 16px;
+  --t-p: 14px;
+  --t-xs: 11.5px;
+
+  /* Espacio, radios y sombras */
+  --g: clamp(18px, 4vw, 64px);
+  --r-s: 8px;
+  --r-m: 16px;
+  --r-l: 28px;
+  --r-arco: 999px 999px 0 0;
+  --sombra-1: 0 1px 2px rgba(14, 35, 64, .06), 0 12px 30px -16px rgba(14, 35, 64, .3);
+  --sombra-2: 0 2px 6px rgba(14, 35, 64, .08), 0 34px 70px -34px rgba(14, 35, 64, .5);
+
+  /* Movimiento */
+  --e-sal: cubic-bezier(.2, .7, .2, 1);
+  --e-io: cubic-bezier(.7, 0, .2, 1);
+
+  --vh: 100vh;
+}
+@supports (height: 100svh) { :root { --vh: 100svh; } }
