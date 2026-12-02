@@ -1,0 +1,6 @@
+{
+  "name": "landing-serum",
+  "private": true,
+  "type": "module",
+  "description": "Landing de demostración de ORYON (Sérum Seda de SUITE). No hace falta instalar nada."
+}
